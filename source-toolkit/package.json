@@ -1,0 +1,11 @@
+{
+  "name": "tacitus-source-toolkit",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "analyze": "node tacitus.cjs",
+    "test": "node --test tests/cli.test.cjs"
+  }
+}

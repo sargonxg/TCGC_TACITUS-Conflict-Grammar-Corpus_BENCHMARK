@@ -26,10 +26,11 @@ def spans(task, row):
             yield from event["participants"]
 
 
-def verify(directory):
+def verify(directory, *, verbose=True):
     record = json.loads(LOCK.read_text())
     base = f"https://huggingface.co/datasets/{record['dataset']}/resolve/{record['revision']}/"
     groups = collections.defaultdict(lambda: collections.defaultdict(dict))
+    cohorts = collections.defaultdict(dict)
     for name, details in record["files"].items():
         if directory is None:
             with urlopen(base + name, timeout=30) as response:
@@ -41,6 +42,7 @@ def verify(directory):
         check(len(rows) == details["records"], f"{name}: count drift")
         task = Path(name).stem
         split = "govuk" if "/real/" in name else "fictional"
+        cohorts[split][task] = rows
         identities = set()
         for row in rows:
             scenario, text = row["scenario_id"], row["text"]
@@ -63,7 +65,8 @@ def verify(directory):
             keys["hashes"].add(expected)
             if task == "evidence":
                 keys["labels"].add(row["label"])
-        print(f"{name}: {len(rows)} verified")
+        if verbose:
+            print(f"{name}: {len(rows)} verified")
     for split in groups.values():
         for scenario, tasks in split.items():
             check(
@@ -79,7 +82,9 @@ def verify(directory):
         groups["fictional"].keys().isdisjoint(groups["govuk"]),
         "Scenario IDs overlap between pilots.",
     )
-    print("Six files verified, with exact spans and consistent scenarios across tasks.")
+    if verbose:
+        print("Six files verified, with exact spans and consistent scenarios across tasks.")
+    return cohorts
 
 
 def main():

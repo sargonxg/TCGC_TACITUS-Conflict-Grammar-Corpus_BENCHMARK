@@ -65,7 +65,9 @@ def main():
 
         def write(name, rows):
             (root / name).write_text(
-                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
+                encoding="utf-8",
+                newline="\n",
             )
 
         write(f"{task}.jsonl", examples)
