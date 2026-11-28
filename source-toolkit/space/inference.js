@@ -232,7 +232,7 @@ async function sha(text) {
   return Array.from(new Uint8Array(result),byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
-async function analyze(task,text,claim='',includeRoles=false) {
+async function analyze(task,text,claim='',includeRoles=false,knownTrigger=null) {
   if(!Object.hasOwn(limit,task)||typeof text!=='string'||!text.trim())
     throw Error('Enter a source passage.');
   const points=Array.from(text);
@@ -255,15 +255,24 @@ async function analyze(task,text,claim='',includeRoles=false) {
       warnings:['Experimental browser baseline. Calibration was measured on VitaminC. Verify the result against the passage.']};
   }
   const tokens=tokenize(text);
-  const detected=spans(model,tokens,points);
+  const byStart=new Map(tokens.map(([,start],i)=>[start,i]));
+  const byEnd=new Map(tokens.map(([, ,end],i)=>[end,i+1]));
+  let detected;
+  if(task==='events'&&knownTrigger!==null) {
+    const {start,end,event_type:type}=knownTrigger;
+    if(!Number.isInteger(start)||!Number.isInteger(end)||end<=start||
+       !byStart.has(start)||!byEnd.has(end)||!model.labels.includes('B:'+type))
+      throw Error('Select one trigger at token boundaries and choose its event type.');
+    detected=[{start,end,type,text:points.slice(start,end).join('')}];
+  } else {
+    detected=spans(model,tokens,points);
+  }
   if(task==='actors') {
     const mentions=await Promise.all(detected.map(async item=>({...item,canonical_actor_id:null,
       mention_id:await sha(JSON.stringify([textHash,item.start,item.end,item.type,envelope.schema_version]))})));
     return {...envelope,mentions,warnings:['Typed mentions can miss or mislabel actors.']};
   }
   const roles=includeRoles?await load('roles'):null;
-  const byStart=new Map(tokens.map(([,start],i)=>[start,i]));
-  const byEnd=new Map(tokens.map(([, ,end],i)=>[end,i+1]));
   const events=[];
   const roleMax=18;
   for(const item of detected) {
@@ -275,7 +284,7 @@ async function analyze(task,text,claim='',includeRoles=false) {
     events.push({event_mention_id:await sha(JSON.stringify([textHash,item.start,item.end,item.type,envelope.schema_version])),
       trigger:item,event_type:item.type,assertion_status:'unknown',participants});
   }
-  return {...envelope,roles_model_revision:roles?.model_revision??null,events,warnings:[
+  return {...envelope,trigger_source:knownTrigger===null?'detected':'provided',roles_model_revision:roles?.model_revision??null,events,warnings:[
     'Event triggers are proposals. Assertion status is unknown.',
     ...(roles?['Experimental participant spans can be wrong or incomplete. Review them against the source.']:[]),
     ...(roles&&detected.length>roleMax?[`Participant extraction was limited to the first ${roleMax} triggers.`]:[])]};

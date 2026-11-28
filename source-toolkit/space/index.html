@@ -28,7 +28,20 @@
 <label for="claim">Claim</label>
 <input id="claim" type="text" maxlength="1500" required>
 </div>
-<div id="role-field" hidden><label><input id="roles" type="checkbox"> Include experimental event participants</label></div>
+<div id="role-field" hidden>
+<label><input id="roles" type="checkbox"> Include experimental event participants</label>
+<details><summary>Use a known trigger</summary>
+<p>Select the trigger words in the source passage, then choose an event type.</p>
+<label for="trigger-type">Event type</label>
+<select id="trigger-type">
+<option value="Attack">Attack</option><option value="Arrest">Arrest</option>
+<option value="Military_operation">Military operation</option><option value="Protest">Protest</option>
+<option value="Request">Request</option><option value="Sign_agreement">Sign agreement</option>
+<option value="Supporting">Supporting</option><option value="Surrendering">Surrender</option>
+</select>
+<div class="actions"><button id="save-trigger" type="button">Use selected text</button><button id="clear-trigger" type="button" hidden>Clear trigger</button></div>
+<p id="known-trigger" role="status"></p>
+</details></div>
 <div class="actions">
 <button type="submit" id="run" class="primary">Check claim</button>
 <button type="button" id="example">Load example</button>

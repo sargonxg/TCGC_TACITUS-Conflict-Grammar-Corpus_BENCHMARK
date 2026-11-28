@@ -34,3 +34,5 @@ footer a{color:#21425b;text-underline-offset:3px}
 @media(max-width:740px){.workbench{grid-template-columns:1fr}}
 
 #role-field{margin-top:.9rem} #roles{width:auto;margin-right:.3rem}
+
+#trigger-type{font:inherit;color:inherit;border:1px solid #8c9ba2;border-radius:.4rem;padding:.35rem;background:#fdfeff}

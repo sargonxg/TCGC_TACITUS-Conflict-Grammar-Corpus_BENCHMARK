@@ -6,7 +6,7 @@ Analyze an English passage in three ways. **Evidence** scores how the passage re
 
 ## Try it
 
-The Source Lab runs compact models in your browser. User passages stay in the tab. Use the [local setup](LOCAL.md) for the higher-capacity Evidence and Actors baselines. For an offline Events CLI, download the Events bundle. Node 20 or later runs the published quantized weights.
+The Source Lab runs compact models in your browser. User passages stay in the tab. When you know which event matters, select its trigger words in Events and choose the type to focus participant suggestions on that occurrence. Use the [local setup](LOCAL.md) for the higher-capacity Evidence and Actors baselines. For an offline Events CLI, download the Events bundle. Node 20 or later runs the published quantized weights.
 
 ```sh
 hf download Giuliocc/tacitus-events-base \

@@ -6,7 +6,7 @@ const examples={
 };
 const el=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('[data-task]'));
-let task='evidence',current=null,generation=0;
+let task='evidence',current=null,generation=0,knownTrigger=null;
 
 function invalidate() {
   generation++;
@@ -17,9 +17,40 @@ function invalidate() {
 }
 
 function loadExample() {
+  clearTrigger();
   invalidate();
   [el('passage').value,el('claim').value]=examples[task];
 }
+
+function clearTrigger() {
+  knownTrigger=null;
+  el('known-trigger').textContent='';
+  el('clear-trigger').hidden=true;
+}
+
+el('save-trigger').addEventListener('click',()=>{
+  const source=el('passage');
+  if(source.selectionEnd===source.selectionStart) {
+    el('known-trigger').textContent='Select the trigger words in the source passage first.';
+    return;
+  }
+  knownTrigger={
+    start:Array.from(source.value.slice(0,source.selectionStart)).length,
+    end:Array.from(source.value.slice(0,source.selectionEnd)).length,
+    event_type:el('trigger-type').value
+  };
+  el('known-trigger').textContent='Selected trigger — '+source.value.slice(source.selectionStart,source.selectionEnd);
+  el('clear-trigger').hidden=false;
+  el('roles').checked=true;
+  invalidate();
+});
+el('clear-trigger').addEventListener('click',()=>{clearTrigger();invalidate();});
+el('trigger-type').addEventListener('change',()=>{
+  if(knownTrigger) {
+    knownTrigger.event_type=el('trigger-type').value;
+    invalidate();
+  }
+});
 
 function highlight(text,spans) {
   const source=el('source');
@@ -97,7 +128,7 @@ el('analysis').addEventListener('submit',async event=>{
   el('run').disabled=true;
   el('status').textContent='Analyzing passage…';
   try{
-    const result=await tacitus.analyze(task,text,claim,el('roles').checked);
+    const result=await tacitus.analyze(task,text,claim,el('roles').checked,knownTrigger);
     if(turn===generation){display(result,text);el('status').textContent='';}
   }catch(error){
     if(turn===generation)el('status').textContent=error.message;
@@ -105,7 +136,7 @@ el('analysis').addEventListener('submit',async event=>{
     if(turn===generation)el('run').disabled=false;
   }
 });
-el('passage').addEventListener('input',invalidate);
+el('passage').addEventListener('input',()=>{clearTrigger();invalidate();});
 el('claim').addEventListener('input',invalidate);
 el('roles').addEventListener('change',invalidate);
 el('download').addEventListener('click',()=>{
