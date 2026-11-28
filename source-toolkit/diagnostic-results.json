@@ -1,0 +1,101 @@
+[
+  {
+    "document_id": "vote-announcement",
+    "expected": "contradicted",
+    "nli": {
+      "task": "evidence",
+      "schema_version": "0.1.0",
+      "preprocessing_revision": "0.1.0",
+      "document_id": "vote-announcement",
+      "text_sha256": "4d5e88aa241b935ae98e2b5c501076d0768951c7f9ac0bf14a7566f3604d94f1",
+      "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "warnings": [
+        "Uncalibrated upstream baseline."
+      ],
+      "claim_sha256": "d1033ddac06f584907f6688bf3e1d1f95d0c46259cdffc77d68778f5f415e68c",
+      "verdict": "contradicted",
+      "scores": {
+        "supported": 0.00021193583961576223,
+        "insufficient_information": 0.0004051684809383005,
+        "contradicted": 0.9993828535079956
+      },
+      "review_required": true,
+      "review_reason": "Baseline lacks domain calibration."
+    },
+    "doxa": {
+      "verdict": "contradicted",
+      "scores": {
+        "contradicted": 0.6800815925039535,
+        "insufficient_information": 0.11557525612509136,
+        "supported": 0.20434315137095513
+      }
+    }
+  },
+  {
+    "document_id": "library-closure",
+    "expected": "supported",
+    "nli": {
+      "task": "evidence",
+      "schema_version": "0.1.0",
+      "preprocessing_revision": "0.1.0",
+      "document_id": "library-closure",
+      "text_sha256": "20b38ec64c8d08e5df724a9f25656cb418f6cb62439c40cf3c618c412263d87d",
+      "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "warnings": [
+        "Uncalibrated upstream baseline."
+      ],
+      "claim_sha256": "75e759ec52ec33829ff542d501c22be3436f42e74ce71498d8685bffcf07300e",
+      "verdict": "supported",
+      "scores": {
+        "supported": 0.994953453540802,
+        "insufficient_information": 0.003200602252036333,
+        "contradicted": 0.0018458812264725566
+      },
+      "review_required": true,
+      "review_reason": "Baseline lacks domain calibration."
+    },
+    "doxa": {
+      "verdict": "supported",
+      "scores": {
+        "contradicted": 0.17314476012147764,
+        "insufficient_information": 0.010610988587761183,
+        "supported": 0.8162442512907612
+      }
+    }
+  },
+  {
+    "document_id": "meeting-attendance",
+    "expected": "insufficient_information",
+    "nli": {
+      "task": "evidence",
+      "schema_version": "0.1.0",
+      "preprocessing_revision": "0.1.0",
+      "document_id": "meeting-attendance",
+      "text_sha256": "4a9ba4ce76f9a6db26d328c03c611ba9f6ac6943b9fd538e858bd0a15ec24399",
+      "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "warnings": [
+        "Uncalibrated upstream baseline."
+      ],
+      "claim_sha256": "0ab6d925618b2348b6e0fda077f1ab79f9b2c584a76462089001d9ddcc67bdb1",
+      "verdict": "insufficient_information",
+      "scores": {
+        "supported": 0.00015759607776999474,
+        "insufficient_information": 0.9995259046554565,
+        "contradicted": 0.00031648206640966237
+      },
+      "review_required": true,
+      "review_reason": "Baseline lacks domain calibration."
+    },
+    "doxa": {
+      "verdict": "insufficient_information",
+      "scores": {
+        "contradicted": 0.11439679241031989,
+        "insufficient_information": 0.7171925268203496,
+        "supported": 0.16841068076933047
+      }
+    }
+  }
+]

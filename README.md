@@ -35,6 +35,10 @@ Research: [RAG](https://arxiv.org/abs/2005.11401), [long-context evidence use](h
 
 The [workflow-recording inspector](experiments/policy_workflow_inspection) reports citation-ID coverage, retained qualification flags and actual provider usage for a public Syria drafting example. It is separate from the TCGC corpus and official scoring protocol. The flat and structured model outputs both resolve their citations; one task does not establish model-quality or efficiency gains.
 
+## TACITUS Source Toolkit
+
+The [Source Toolkit](source-toolkit/) analyzes claim–passage relationships, named actors, and event mentions. It includes local inference, training and benchmark code, and links to the versioned Hugging Face models, datasets, and browser demo. The toolkit reports its own extraction metrics. TCGC evaluates structured conflict and policy outputs.
+
 ## 30-second read
 
 - **What it is:** a schema, corpus, scoring toolkit, CLI, adapters, and experiment harness for evaluating typed graph output rather than free-form prose alone.

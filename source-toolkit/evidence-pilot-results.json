@@ -1,0 +1,14 @@
+{
+  "mode": "CPU compatibility smoke test on three synthetic rows",
+  "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "seed": 17,
+  "optimizer_steps": 1,
+  "initial_loss": 0.0020502773113548756,
+  "max_classifier_weight_delta": 0.00010003894567489624,
+  "same_logits_after_reload": true,
+  "label_mapping": {
+    "0": "supported",
+    "1": "insufficient_information",
+    "2": "contradicted"
+  }
+}
