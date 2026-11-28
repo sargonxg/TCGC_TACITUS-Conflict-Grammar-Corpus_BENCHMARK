@@ -36,3 +36,17 @@ footer a{color:#21425b;text-underline-offset:3px}
 #role-field{margin-top:.9rem} #roles{width:auto;margin-right:.3rem}
 
 #trigger-type{font:inherit;color:inherit;border:1px solid #8c9ba2;border-radius:.4rem;padding:.35rem;background:#fdfeff}
+
+.count{margin-top:.3rem}
+[aria-invalid="true"]{border-color:#963818}
+.count.over-limit{color:#963818;font-weight:650}
+.case-picker{border-top:1px solid #ccd2cf;margin-top:1rem;padding-top:.85rem}
+select{font:inherit;color:inherit;border:1px solid #8c9ba2;border-radius:.4rem;padding:.35rem;background:#fdfeff;max-width:100%}
+select:focus-visible,summary:focus-visible,mark:focus-visible{outline:3px solid #ab610f;outline-offset:3px}
+.case-picker button{margin-top:.35rem}
+#details li:has(ul){margin-bottom:.3rem}
+.span-link{background:transparent;border:0;color:#21425b;text-decoration:underline;text-underline-offset:3px;border-radius:.2rem;padding:.1rem .15rem;text-align:left}
+.span-link[aria-pressed="true"]{background:#21425b;color:#fff}
+mark.selected-span{background:#ffb86a;outline:2px solid #74400f;position:relative}
+mark{scroll-margin:1rem}
+.sr-only{clip-path:inset(50%);height:1px;width:1px;overflow:hidden;position:absolute;white-space:nowrap}
