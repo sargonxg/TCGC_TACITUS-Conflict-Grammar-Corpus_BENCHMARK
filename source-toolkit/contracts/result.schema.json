@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TACITUS 0.3 result or batch error",
+  "$defs": {
+    "span": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "allOf": [
+        {
+          "type": "object",
+          "required": [
+            "schema_version",
+            "preprocessing_revision",
+            "document_id",
+            "text_sha256",
+            "model_id",
+            "model_revision",
+            "warnings"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "0.3.0"
+            },
+            "preprocessing_revision": {
+              "const": "0.2.0"
+            },
+            "document_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "text_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "model_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model_revision": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "task",
+                "claim_sha256",
+                "verdict",
+                "scores",
+                "review_required",
+                "review_reason",
+                "calibration_revision"
+              ],
+              "properties": {
+                "task": {
+                  "const": "evidence"
+                },
+                "claim_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "contradicted",
+                    "insufficient_information"
+                  ]
+                },
+                "scores": {
+                  "type": "object",
+                  "required": [
+                    "supported",
+                    "contradicted",
+                    "insufficient_information"
+                  ],
+                  "properties": {
+                    "supported": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "contradicted": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "insufficient_information": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                },
+                "review_required": {
+                  "type": "boolean"
+                },
+                "review_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "calibration_revision": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "task",
+                "mentions"
+              ],
+              "properties": {
+                "task": {
+                  "const": "actors"
+                },
+                "mentions": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/span"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "mention_id",
+                          "canonical_actor_id"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "mention_id": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "canonical_actor_id": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "task",
+                "trigger_source",
+                "roles_model_revision",
+                "events"
+              ],
+              "properties": {
+                "task": {
+                  "const": "events"
+                },
+                "trigger_source": {
+                  "enum": [
+                    "provided",
+                    "detected"
+                  ]
+                },
+                "roles_model_revision": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{40}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "event_mention_id",
+                      "trigger",
+                      "event_type",
+                      "assertion_status",
+                      "participant_status",
+                      "participants"
+                    ],
+                    "properties": {
+                      "event_mention_id": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "trigger": {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/span"
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "type"
+                            ],
+                            "properties": {
+                              "type": {
+                                "enum": [
+                                  "Attack",
+                                  "Arrest",
+                                  "Military_operation",
+                                  "Protest",
+                                  "Request",
+                                  "Sign_agreement",
+                                  "Supporting",
+                                  "Surrendering"
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "event_type": {
+                        "enum": [
+                          "Attack",
+                          "Arrest",
+                          "Military_operation",
+                          "Protest",
+                          "Request",
+                          "Sign_agreement",
+                          "Supporting",
+                          "Surrendering"
+                        ]
+                      },
+                      "assertion_status": {
+                        "const": "unknown"
+                      },
+                      "participant_status": {
+                        "enum": [
+                          "disabled",
+                          "scored",
+                          "limit_reached"
+                        ]
+                      },
+                      "participants": {
+                        "type": "array",
+                        "items": {
+                          "allOf": [
+                            {
+                              "$ref": "#/$defs/span"
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "role",
+                                "score",
+                                "status"
+                              ],
+                              "properties": {
+                                "role": {
+                                  "type": "string"
+                                },
+                                "score": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "status": {
+                                  "const": "proposed"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "required": [
+        "line",
+        "error"
+      ],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  ]
+}

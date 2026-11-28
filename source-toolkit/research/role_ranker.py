@@ -175,9 +175,12 @@ def fit(root, allowed, labels, radius, max_words):
     return classifier, sum(len(y) for _, y in matrices)
 
 
-def ranked(tokens, anchor, trigger_end, kind, metadata, weights):
+def ranked(tokens, anchor, trigger_end, kind, metadata, weights, offered=None):
     labels = metadata["labels"]
-    offered = list(spans(tokens, anchor, trigger_end, metadata["radius"], metadata["max_words"]))
+    if offered is None:
+        offered = list(
+            spans(tokens, anchor, trigger_end, metadata["radius"], metadata["max_words"])
+        )
     if not offered:
         return {}
     X, _ = features_matrix(
