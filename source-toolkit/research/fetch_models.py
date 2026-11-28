@@ -13,7 +13,17 @@ MANIFEST = ROOT / "contracts/models.lock.json"
 
 
 def verify(raw, artifact):
-    return len(raw) == artifact["bytes"] and hashlib.sha256(raw).hexdigest() == artifact["sha256"]
+    if len(raw) != artifact["bytes"] or hashlib.sha256(raw).hexdigest() != artifact["sha256"]:
+        return False
+    try:
+        record = json.loads(raw)
+    except (UnicodeError, json.JSONDecodeError):
+        return False
+    return (
+        isinstance(record, dict)
+        and record.get("model_id") == artifact["model_id"]
+        and record.get("model_revision") == artifact["model_revision"]
+    )
 
 
 def fetch(directory, check_only):
@@ -21,11 +31,14 @@ def fetch(directory, check_only):
     base = f"https://huggingface.co/spaces/{lock['space']}/resolve/{lock['revision']}/"
     for task, artifact in lock["models"].items():
         destination = directory / artifact["file"]
-        if destination.is_file() and verify(destination.read_bytes(), artifact):
-            print(f"{task}: verified")
-            continue
+        if destination.is_file():
+            with destination.open("rb") as handle:
+                raw = handle.read(artifact["bytes"] + 1)
+            if verify(raw, artifact):
+                print(f"{task}: verified")
+                continue
         if check_only:
-            raise SystemExit(f"{task}: missing file or SHA-256 mismatch")
+            raise SystemExit(f"{task}: missing file or model integrity mismatch")
         with urlopen(base + artifact["path"], timeout=45) as response:
             raw = response.read(artifact["bytes"] + 1)
         if not verify(raw, artifact):

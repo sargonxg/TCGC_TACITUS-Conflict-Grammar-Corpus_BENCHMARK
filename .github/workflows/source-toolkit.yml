@@ -27,5 +27,21 @@ jobs:
       - run: python -m research.civic.build build/civic
       - run: node --check space/inference.js && node --check space/workspace.js && node --check research/role_cli.cjs
       - run: python -m research.fetch_models
+      - run: npm test
       - run: python -m research.smoke_release
-      - run: python -m research.civic.verify_release
+      - run: python -m research.civic.compact_eval --output build/civic-compact.json
+  windows-cli:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: source-toolkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m research.fetch_models
+      - run: npm test
