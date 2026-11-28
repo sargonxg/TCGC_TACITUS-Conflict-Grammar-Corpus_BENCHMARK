@@ -1,0 +1,30 @@
+{
+  "dataset": "Giuliocc/tacitus-civic-benchmark",
+  "revision": "795d978ec6cf034172762e852efd6f920db10f6b",
+  "files": {
+    "data/evidence.jsonl": {
+      "sha256": "ab2324a6a388a92994837106fefd8366dcc34fa0bc5d2e73d3640de0aac58fa5",
+      "records": 72
+    },
+    "data/actors.jsonl": {
+      "sha256": "1208a472e25bba6d222ee77b523015a811e80186e1c08fd476dee335c919a7cd",
+      "records": 24
+    },
+    "data/events.jsonl": {
+      "sha256": "4621bc78e08a6d1c13af87be7f452550aa0060b292698475f605f4f5e7de0be5",
+      "records": 24
+    },
+    "data/real/evidence.jsonl": {
+      "sha256": "33f053bcd5a5b43cd34bbfae07b3ad63ef29652576e13ab212ad42f2b84002e0",
+      "records": 24
+    },
+    "data/real/actors.jsonl": {
+      "sha256": "01cff475843d831ede967477da222a7c2b7d322fcfd4720d8eb78a84e85e20a2",
+      "records": 8
+    },
+    "data/real/events.jsonl": {
+      "sha256": "edd86d6db653ead43d5d908467e62335ee0c93e6938531b99821e67f8af04737",
+      "records": 8
+    }
+  }
+}

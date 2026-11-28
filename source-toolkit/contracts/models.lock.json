@@ -1,0 +1,38 @@
+{
+  "space": "Giuliocc/tacitus-source-lab",
+  "revision": "8fbb72838ec089e538516b07e765f973b4f4ae4c",
+  "models": {
+    "evidence": {
+      "file": "evidence.json",
+      "path": "models/evidence.json",
+      "bytes": 262709,
+      "sha256": "850b6ca629175af34dce0f89d38fe233a334fbafe0caa2903945c27ffbc4395a",
+      "model_id": "Giuliocc/tacitus-evidence-base",
+      "model_revision": "26cd1e3b0042f1addb98a4fd7d48bf6fc43c9db6"
+    },
+    "actors": {
+      "file": "actors.json",
+      "path": "models/actors.json",
+      "bytes": 1486887,
+      "sha256": "4481851170118d709e57a32f905e960f8f4e894f3ce1a816e72b9c2f865d86e4",
+      "model_id": "Giuliocc/tacitus-actors-base",
+      "model_revision": "7ad1387521881d6370dca40a4256da29a56156e0"
+    },
+    "events": {
+      "file": "events.json",
+      "path": "models/events.json",
+      "bytes": 1486797,
+      "sha256": "00dae0e7445f79dde4d58d93e481d30d950e440b471e99f57ff146321e84c560",
+      "model_id": "Giuliocc/tacitus-events-base",
+      "model_revision": "322c6018d0091f33bcf747515a50bcfd36d2ea18"
+    },
+    "roles": {
+      "file": "roles.json",
+      "path": "models/roles.json",
+      "bytes": 1137470,
+      "sha256": "a5735060fd60f867ac3e4d5c2b6d90ecbdafe2d04a253f860c09a7153e61c597",
+      "model_id": "Giuliocc/tacitus-events-base",
+      "model_revision": "50526d0b154d5476ddf5b9be5553bf34793824be"
+    }
+  }
+}

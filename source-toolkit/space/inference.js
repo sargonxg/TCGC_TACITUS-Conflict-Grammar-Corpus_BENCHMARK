@@ -232,16 +232,16 @@ async function sha(text) {
   return Array.from(new Uint8Array(result),byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
-async function analyze(task,text,claim='',includeRoles=false,knownTrigger=null) {
+async function analyze(task,text,claim='',includeRoles=false,knownTrigger=null,loadModel=load) {
   if(!Object.hasOwn(limit,task)||typeof text!=='string'||!text.trim())
     throw Error('Enter a source passage.');
   const points=Array.from(text);
   if(points.length>limit[task]) throw Error(`Use at most ${limit[task].toLocaleString()} source characters.`);
-  if(task==='evidence'&&(!claim.trim()||Array.from(claim).length>1500))
+  if(task==='evidence'&&(typeof claim!=='string'||!claim.trim()||Array.from(claim).length>1500))
     throw Error('Enter a claim of 1–1,500 characters.');
-  const model=await load(task);
+  const model=await loadModel(task);
   const textHash=await sha(text);
-  const envelope={task,schema_version:'0.2.0',preprocessing_revision:'0.2.0',document_id:textHash,text_sha256:textHash,
+  const envelope={task,schema_version:'0.3.0',preprocessing_revision:'0.2.0',document_id:textHash,text_sha256:textHash,
     model_id:model.model_id,model_revision:model.model_revision,warnings:[]};
   if(task==='evidence') {
     const raw=predict(model,evidenceFeatures(text,claim,model.mode));
@@ -269,20 +269,21 @@ async function analyze(task,text,claim='',includeRoles=false,knownTrigger=null) 
   }
   if(task==='actors') {
     const mentions=await Promise.all(detected.map(async item=>({...item,canonical_actor_id:null,
-      mention_id:await sha(JSON.stringify([textHash,item.start,item.end,item.type,envelope.schema_version]))})));
+      mention_id:await sha(JSON.stringify([textHash,item.start,item.end,item.type,'0.2.0']))})));
     return {...envelope,mentions,warnings:['Typed mentions can miss or mislabel actors.']};
   }
-  const roles=includeRoles?await load('roles'):null;
+  const roles=includeRoles?await loadModel('roles'):null;
   const events=[];
   const roleMax=18;
   for(const item of detected) {
     const location=byStart.get(item.start);
     let participants=[];
-    if(roles&&events.length<roleMax) {
+    const participant_status=!roles?'disabled':events.length>=roleMax?'limit_reached':'scored';
+    if(participant_status==='scored') {
       participants=roleRanker(roles,tokens,points,location,byEnd.get(item.end),item.type);
     }
-    events.push({event_mention_id:await sha(JSON.stringify([textHash,item.start,item.end,item.type,envelope.schema_version])),
-      trigger:item,event_type:item.type,assertion_status:'unknown',participants});
+    events.push({event_mention_id:await sha(JSON.stringify([textHash,item.start,item.end,item.type,'0.2.0'])),
+      trigger:item,event_type:item.type,assertion_status:'unknown',participant_status,participants});
   }
   return {...envelope,trigger_source:knownTrigger===null?'detected':'provided',roles_model_revision:roles?.model_revision??null,events,warnings:[
     'Event triggers are proposals. Assertion status is unknown.',

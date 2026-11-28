@@ -92,7 +92,9 @@ function display(payload,text) {
     spans=events.flatMap(event=>[event.trigger,...event.participants]);
     for(const event of events) {
       const parts=event.participants.map(item=>`${label(item.role)} = ${item.text}`).join(', ');
-      labels.push(`${event.trigger.text} · ${label(event.event_type)}${parts?' · '+parts:''}`);
+      const status=event.participant_status==='limit_reached'?'Participant scan limit reached':
+        event.participant_status==='disabled'?'Participant scan off':parts||'No participant candidate scored high enough';
+      labels.push(`${event.trigger.text} · ${label(event.event_type)} · ${status}`);
     }
   }
   highlight(text,spans);
