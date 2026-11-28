@@ -1,0 +1,42 @@
+{
+  "evidence": {
+    "repo": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "license": "mit",
+    "kind": "models"
+  },
+  "extractor": {
+    "repo": "fastino/gliner2.5-base-v1",
+    "revision": "07d99c0ba5d15cb3b24e0a236fa99bdd4ef87a5c",
+    "license": "apache-2.0",
+    "kind": "models"
+  },
+  "actors_source": {
+    "repo": "DFKI-SLT/few-nerd",
+    "revision": "205f3e9c9f3577ea2561d43f2f62dc249ab92d5b",
+    "license": [
+      "cc-by-sa-4.0"
+    ],
+    "kind": "datasets"
+  },
+  "evidence_source": {
+    "repo": "tals/vitaminc",
+    "revision": "be6febb761b0b2807687e61e0b5282e459df2fa0",
+    "license": [
+      "cc-by-sa-3.0"
+    ],
+    "kind": "datasets"
+  },
+  "doxa": {
+    "repo": "Giuliocc/doxa-evidence-verifier",
+    "revision": "4aff63cbf95574c310329ec3e28ef19ca591feb5",
+    "license": "apache-2.0",
+    "kind": "models"
+  },
+  "doxa_benchmark": {
+    "repo": "Giuliocc/doxa-evidence-benchmark",
+    "revision": "056301683cd8a3266e1b8c507e33a003c08ad3e7",
+    "license": "other",
+    "kind": "datasets"
+  }
+}

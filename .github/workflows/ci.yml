@@ -23,7 +23,7 @@ jobs:
         with: { python-version: "${{ matrix.python-version }}", cache: pip }
       - run: pip install -e '.[dev]'
       - run: ruff check .
-      - run: ruff format --check .
+      - run: ruff format --check --extend-exclude '*.md' .
       - run: mypy --strict tcgc
       - run: pytest -q --cov=tcgc --cov-report=term-missing --cov-fail-under=90
       - run: tcgc validate items/v0.1-sample/

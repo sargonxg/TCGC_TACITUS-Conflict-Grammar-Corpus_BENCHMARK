@@ -1,0 +1,3 @@
+{"document_id":"vote-announcement","text":"Northbridge City Council scheduled its budget vote for next Tuesday. The motion has not yet been voted on.","claim":"The council has already voted on the budget.","label":"contradicted","annotation_status":"synthetic_diagnostic"}
+{"document_id":"library-closure","text":"The Juniper Library will close at noon on Friday for routine maintenance.","claim":"The Juniper Library will close at noon on Friday.","label":"supported","annotation_status":"synthetic_diagnostic"}
+{"document_id":"meeting-attendance","text":"The Rivergate Planning Board met on Thursday to discuss the proposed map.","claim":"Twelve board members attended the meeting.","label":"insufficient_information","annotation_status":"synthetic_diagnostic"}

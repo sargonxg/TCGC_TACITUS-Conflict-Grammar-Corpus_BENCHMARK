@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TACITUS evaluation and review</title><link rel="stylesheet" href="source-lab.css"></head>
+<body><main><header><h1>Evaluation and review</h1><p>Events participant ranker v0.3</p></header>
+<article>
+<h2>What improved</h2>
+<p>On the same MAVEN-ARG holdout, participant exact-span F1 improved from 0.095 to 0.138 with gold triggers and from 0.072 to 0.096 end-to-end. End-to-end precision remained about 8% on this holdout. The participant mode stays opt-in.</p>
+<p>The real-source GOV.UK pilot contains eight passages. Participant end-to-end F1 improved from 0.080 to 0.115. The fictional pilot improved from 0.105 to 0.294. Both use provisional labels.</p>
+<h2>Where the higher-capacity models help</h2>
+<p>On the fictional pilot, unchanged DeBERTa Evidence scored 0.929 macro-F1 and the browser model scored 0.276. Untouched GLiNER Actors scored 0.602 exact-span F1 and the browser model scored 0.185. Use the CPU baselines for higher-capacity inference and evaluate them on your own sources.</p>
+<p><a href="https://huggingface.co/datasets/Giuliocc/tacitus-civic-benchmark">Civic benchmark, annotations, and matched results</a></p>
+<p><a href="https://huggingface.co/Giuliocc/tacitus-events-base">Events card and offline participant CLI</a></p>
+<p><a href="https://huggingface.co/spaces/Giuliocc/tacitus-source-lab/tree/main/toolkit">Toolkit source and CPU setup</a></p>
+<p><a href="https://huggingface.co/spaces/Giuliocc/tacitus-source-lab/blob/main/toolkit/research/ROADMAP.md">Development roadmap</a></p>
+<p><a href="./">Back to Source Lab</a></p>
+</article></main></body>
+</html>

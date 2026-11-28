@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check a claim or extract actor and event mentions with TACITUS browser models.">
+<title>TACITUS Source Lab</title>
+<link rel="stylesheet" href="source-lab.css">
+<script src="inference.js" defer></script>
+<script src="workspace.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1>TACITUS Source Lab</h1>
+<p>Check a claim against a passage, or find actor and event mentions in English source text.</p>
+</header>
+<nav aria-label="Analysis mode">
+<button type="button" data-task="evidence" aria-pressed="true">Evidence</button>
+<button type="button" data-task="actors" aria-pressed="false">Actors</button>
+<button type="button" data-task="events" aria-pressed="false">Events</button>
+</nav>
+<section class="workbench">
+<form id="analysis">
+<label for="passage">Source passage</label>
+<textarea id="passage" rows="8" spellcheck="false" required></textarea>
+<div id="claim-field">
+<label for="claim">Claim</label>
+<input id="claim" type="text" maxlength="1500" required>
+</div>
+<div id="role-field" hidden>
+<label><input id="roles" type="checkbox"> Include experimental event participants</label>
+<details><summary>Use a known trigger</summary>
+<p>Select the trigger words in the source passage, then choose an event type.</p>
+<label for="trigger-type">Event type</label>
+<select id="trigger-type">
+<option value="Attack">Attack</option><option value="Arrest">Arrest</option>
+<option value="Military_operation">Military operation</option><option value="Protest">Protest</option>
+<option value="Request">Request</option><option value="Sign_agreement">Sign agreement</option>
+<option value="Supporting">Supporting</option><option value="Surrendering">Surrender</option>
+</select>
+<div class="actions"><button id="save-trigger" type="button">Use selected text</button><button id="clear-trigger" type="button" hidden>Clear trigger</button></div>
+<p id="known-trigger" role="status"></p>
+</details></div>
+<div class="actions">
+<button type="submit" id="run" class="primary">Check claim</button>
+<button type="button" id="example">Load example</button>
+</div>
+<p class="note">Analysis runs in this tab. Your text stays in your browser.</p>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<article id="result" aria-labelledby="summary" hidden>
+<h2 id="summary"></h2>
+<p id="version"></p>
+<p id="warning"></p>
+<blockquote id="source"></blockquote>
+<div id="details"></div>
+<details><summary>Response JSON</summary><pre id="json"></pre></details>
+<button type="button" id="download">Download JSON</button>
+</article>
+</section>
+<footer>
+<a href="saved-examples.html">Earlier saved examples</a>
+<a href="review.html">Evaluation and review</a>
+<a href="https://huggingface.co/spaces/Giuliocc/tacitus-source-lab/blob/main/toolkit/PORTFOLIO.md">Hugging Face project guide</a>
+<a href="https://huggingface.co/Giuliocc/tacitus-evidence-base">Evidence model</a>
+<a href="https://huggingface.co/Giuliocc/tacitus-actors-base">Actors model</a>
+<a href="https://huggingface.co/Giuliocc/tacitus-events-base">Events model</a>
+</footer>
+</main>
+</body>
+</html>
