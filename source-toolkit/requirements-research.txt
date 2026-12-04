@@ -1,5 +1,5 @@
 -r requirements.txt
 scikit-learn==1.9.1
 pyarrow==26.0.1
-regex==2026.11.25
+regex==2026.11.30
 onnxruntime==1.32.0
