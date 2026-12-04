@@ -4,6 +4,9 @@
 
 # TCGC
 
+> **Security status:** this repository currently has open Dependabot advisories (~24; transformers/torch/gradio). Review Dependabot PRs before production reuse; do not treat a green local test suite as a cleared dependency posture.
+
+
 <!-- tacitus-practical-entry -->
 ## Purpose, code and a playable introduction
 
