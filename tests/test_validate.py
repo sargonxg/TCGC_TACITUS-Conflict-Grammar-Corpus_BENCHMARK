@@ -135,3 +135,12 @@ def test_validate_path_single_file(sample_items_dir: Path) -> None:
     p = sample_items_dir / "tcgc-0001.json"
     report = validate_path(p)
     assert report.ok
+
+
+def test_validate_path_empty_directory(tmp_path: Path) -> None:
+    empty = tmp_path / "empty-items"
+    empty.mkdir()
+    report = validate_path(empty)
+    assert not report.ok
+    codes = {i.code for issues in report.by_path.values() for i in issues}
+    assert "no-items" in codes

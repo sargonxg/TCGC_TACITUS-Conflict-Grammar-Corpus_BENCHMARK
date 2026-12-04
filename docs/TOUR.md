@@ -12,6 +12,16 @@ pytest -q
 tcgc validate items/v0.1-sample/
 ```
 
+Expected validate output ends with `ok=True  warnings=False` for the five checked-in
+`items/v0.1-sample/tcgc-000*.json` fixtures. Exit code is `0` on success.
+
+`tcgc validate` now fails clearly when:
+
+- the path does not exist (message, exit `1`, no traceback); or
+- the directory contains no `tcgc-*.json` items (`no-items` error, exit `1`).
+
+See `tcgc --help` and `tcgc validate --help` for the command surface.
+
 ## 2. Read next
 
 - `README.md` — scope, non-claims, and corpus boundaries

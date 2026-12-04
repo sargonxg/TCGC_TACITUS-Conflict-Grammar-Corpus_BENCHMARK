@@ -16,6 +16,7 @@ runner = CliRunner()
 def test_validate_sample_items_exits_0(sample_items_dir: Path) -> None:
     result = runner.invoke(app, ["validate", str(sample_items_dir)])
     assert result.exit_code == 0, result.output
+    assert "ok=True" in result.output
 
 
 def test_validate_single_item_exits_0(sample_items_dir: Path) -> None:
@@ -28,6 +29,34 @@ def test_validate_json_format(sample_items_dir: Path) -> None:
     assert result.exit_code == 0
     data = json.loads(result.output)
     assert data["ok"] is True
+
+
+def test_validate_missing_path_exits_1_without_traceback(tmp_path: Path) -> None:
+    missing = tmp_path / "does-not-exist"
+    result = runner.invoke(app, ["validate", str(missing)])
+    assert result.exit_code == 1
+    assert "Path not found" in result.output
+    assert "Traceback" not in result.output
+
+
+def test_validate_empty_directory_exits_1(tmp_path: Path) -> None:
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    result = runner.invoke(app, ["validate", str(empty)])
+    assert result.exit_code == 1
+    assert "no-items" in result.output or "No tcgc-*.json" in result.output
+
+
+def test_validate_rejects_unknown_format(sample_items_dir: Path) -> None:
+    result = runner.invoke(app, ["validate", str(sample_items_dir), "--format", "yaml"])
+    assert result.exit_code != 0
+
+
+def test_root_help_mentions_validate_example() -> None:
+    result = runner.invoke(app, ["--help"])
+    assert result.exit_code == 0
+    assert "validate" in result.output
+    assert "items/v0.1-sample" in result.output
 
 
 def test_schema_command() -> None:

@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import typer
 from rich.console import Console
 
 app = typer.Typer(
     name="tcgc",
-    help="TACITUS Conflict Grammar Corpus CLI.",
+    help=(
+        "TACITUS Conflict Grammar Corpus CLI — validate corpus items, print the "
+        "schema, score predictions, and emit reports."
+    ),
+    epilog="Try: tcgc validate items/v0.1-sample/",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -20,13 +24,34 @@ console = Console()
 
 @app.command()
 def validate(
-    path: Annotated[Path, typer.Argument(help="Item file or directory")],
-    fmt: Annotated[str, typer.Option("--format", help="'pretty' or 'json'")] = "pretty",
+    path: Annotated[
+        Path,
+        typer.Argument(
+            help="Item file (tcgc-####.json) or directory containing such files",
+            show_default=False,
+        ),
+    ],
+    fmt: Annotated[
+        Literal["pretty", "json"],
+        typer.Option("--format", help="Output format: pretty or json"),
+    ] = "pretty",
 ) -> None:
-    """Validate one or more TCGC items."""
+    """Validate one or more TCGC items.
+
+    Exits 0 when every loaded item passes. Exits 1 when the path is missing,
+    no items are found, or any item has validation errors.
+    """
     from tcgc.validate import validate_path
 
-    report = validate_path(path)
+    try:
+        report = validate_path(path)
+    except FileNotFoundError:
+        console.print(
+            f"[red]Path not found:[/red] {path}\n"
+            "Pass an existing item file or directory "
+            "(example: [bold]items/v0.1-sample/[/bold])."
+        )
+        raise typer.Exit(code=1) from None
     if fmt == "json":
         console.print_json(data=report.as_dict())
     else:

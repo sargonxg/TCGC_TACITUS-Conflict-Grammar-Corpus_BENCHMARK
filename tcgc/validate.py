@@ -68,10 +68,30 @@ def load_schema() -> dict[str, Any]:
 
 
 def validate_path(path: Path) -> Report:
+    """Validate a TCGC item file or a directory of ``tcgc-*.json`` fixtures.
+
+    Raises:
+        FileNotFoundError: if ``path`` is neither an existing file nor directory.
+    """
     schema = load_schema()
     validator = jsonschema.Draft202012Validator(schema)
     report = Report()
-    for item_path, item in load_items(path):
+    items = list(load_items(path))
+    if not items:
+        report.by_path[str(path)] = [
+            Issue(
+                path=str(path),
+                level="error",
+                code="no-items",
+                message=(
+                    f"No tcgc-*.json items found under {path}. "
+                    "Pass a single item file or a directory that contains sample fixtures "
+                    "(for example items/v0.1-sample/)."
+                ),
+            )
+        ]
+        return report
+    for item_path, item in items:
         report.by_path[str(item_path)] = _validate_item(item, validator)
     return report
 
