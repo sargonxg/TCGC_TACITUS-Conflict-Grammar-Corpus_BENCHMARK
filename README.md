@@ -1,5 +1,7 @@
 <div align="center">
 
+[Engineer tour](docs/TOUR.md)
+
 # TCGC
 
 <!-- tacitus-practical-entry -->
