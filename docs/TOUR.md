@@ -22,7 +22,15 @@ Expected validate output ends with `ok=True  warnings=False` for the five checke
 
 See `tcgc --help` and `tcgc validate --help` for the command surface.
 
-## 2. Read next
+## 2. One-button validate demo
+
+```sh
+bash scripts/demo_validate.sh
+```
+
+Wraps sample validate + a pytest subset and prints a clear success receipt. Read [ADVANTAGE.md](ADVANTAGE.md) for the policy-engineer framing (typed structure over fluent prose).
+
+## 3. Read next
 
 - `README.md` — scope, non-claims, and corpus boundaries
 - `CITATION.cff` — citation metadata

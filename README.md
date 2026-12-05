@@ -1,6 +1,6 @@
 <div align="center">
 
-[Engineer tour](docs/TOUR.md)
+[Engineer tour](docs/TOUR.md) · [Advantage (<10 min)](docs/ADVANTAGE.md)
 
 # TCGC
 
