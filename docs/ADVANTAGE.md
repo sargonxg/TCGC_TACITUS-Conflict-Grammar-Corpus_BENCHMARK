@@ -33,3 +33,7 @@ pytest -q tests/test_schema.py tests/test_validate.py
 Expected sample validate footer: `ok=True  warnings=False`.
 
 See also: [TOUR.md](TOUR.md), [quickstart.md](quickstart.md), [../RESULTS.md](../RESULTS.md).
+
+## Optional ML extras
+
+Full torch/transformers stacks via `[baselines]` are **optional**. The inspectable claim is `tcgc validate` on `items/v0.1-sample` (see [SAMPLE_LEADERBOARD.md](SAMPLE_LEADERBOARD.md)).

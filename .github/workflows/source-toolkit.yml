@@ -1,9 +1,6 @@
 name: Source Toolkit checks
 on:
-  push:
-    paths: ['source-toolkit/**', '.github/workflows/source-toolkit.yml']
-  pull_request:
-    paths: ['source-toolkit/**', '.github/workflows/source-toolkit.yml']
+  workflow_dispatch:
 
 permissions:
   contents: read

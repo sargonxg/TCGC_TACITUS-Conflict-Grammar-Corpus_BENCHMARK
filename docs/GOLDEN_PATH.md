@@ -6,7 +6,7 @@ Canonical inspect path for TCGC. Advantage: [ADVANTAGE.md](ADVANTAGE.md). Tour: 
 bash scripts/demo_validate.sh
 ```
 
-Green sample + invalid fixture: schema/corpus path is reproducible for `items/v0.1-sample`. Optional sample leaderboard receipt: [SAMPLE_LEADERBOARD.md](SAMPLE_LEADERBOARD.md) (when present).
+Green sample + invalid fixture: schema/corpus path is reproducible for `items/v0.1-sample`. Optional sample leaderboard receipt: [SAMPLE_LEADERBOARD.md](SAMPLE_LEADERBOARD.md) .
 
 ## Boundaries
 
