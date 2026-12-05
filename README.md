@@ -4,6 +4,8 @@
 
 # TCGC
 
+
+**Verify in ~10 minutes:** [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md)
 > **Security status:** this repository currently has open Dependabot advisories (~24; transformers/torch/gradio). Review Dependabot PRs before production reuse; do not treat a green local test suite as a cleared dependency posture.
 
 
