@@ -1,0 +1,59 @@
+{
+  "id": "tcgc-9999",
+  "task_type": "commitment-tracking",
+  "domain": "workplace",
+  "license": "CC-BY-NC-SA-4.0",
+  "source": {
+    "collection": "demo-invalid",
+    "collected_on": "2026-05-05",
+    "annotators": ["demo"],
+    "inter_annotator_kappa": 1.0
+  },
+  "inputs": {
+    "messages": [
+      {
+        "id": "msg1",
+        "day": 1,
+        "time": "Mon 09:00",
+        "from": "Sam",
+        "text": "Demo fixture: intentional orphan provenance for fail-closed validation."
+      }
+    ],
+    "question": "Does validate refuse an orphan provenance pointer?"
+  },
+  "gold": {
+    "commitment_id": "cm1",
+    "subject": "demo refusal",
+    "deadline": "n/a",
+    "status": "contested",
+    "primitives": [
+      {
+        "id": "Sam",
+        "type": "actor",
+        "label": "Sam",
+        "provenance": "msg-missing"
+      },
+      {
+        "id": "cm1",
+        "type": "commitment",
+        "subject": "demo refusal",
+        "deadline": "n/a",
+        "status": "contested",
+        "provenance": ["msg1"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "Sam",
+        "to": "cm1",
+        "type": "ASSERTED",
+        "provenance": "msg1"
+      }
+    ]
+  },
+  "rubric": {
+    "scoring": "graph_overlap",
+    "graph_overlap_target": 0.85,
+    "provenance_f1_target": 1.0
+  }
+}

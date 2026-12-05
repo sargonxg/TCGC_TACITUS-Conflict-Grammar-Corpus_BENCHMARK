@@ -15,15 +15,21 @@ pip install -e '.[dev]'
 bash scripts/demo_validate.sh
 ```
 
-The demo script validates `items/v0.1-sample/`, runs `tests/test_schema.py` and `tests/test_validate.py`, and prints a success receipt (`ok=true`, item count).
+The demo script validates `items/v0.1-sample/` (must stay green), refuses the
+intentional orphan-provenance fixture under `fixtures/demo-invalid/`, runs
+`tests/test_schema.py` and `tests/test_validate.py`, and prints a success
+receipt (`ok=true`, item count, `invalid_refused=true`).
 
 Manual equivalent:
 
 ```sh
 tcgc validate items/v0.1-sample/
+# expect ok=True  warnings=False
+tcgc validate fixtures/demo-invalid/; echo "exit=$?"
+# expect non-zero + orphan-provenance
 pytest -q tests/test_schema.py tests/test_validate.py
 ```
 
-Expected validate footer: `ok=True  warnings=False`.
+Expected sample validate footer: `ok=True  warnings=False`.
 
 See also: [TOUR.md](TOUR.md), [quickstart.md](quickstart.md), [../RESULTS.md](../RESULTS.md).

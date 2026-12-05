@@ -28,7 +28,9 @@ See `tcgc --help` and `tcgc validate --help` for the command surface.
 bash scripts/demo_validate.sh
 ```
 
-Wraps sample validate + a pytest subset and prints a clear success receipt. Read [ADVANTAGE.md](ADVANTAGE.md) for the policy-engineer framing (typed structure over fluent prose).
+Wraps sample validate (green), an intentional `fixtures/demo-invalid/` refusal,
+and a pytest subset, then prints a clear success receipt. Read [ADVANTAGE.md](ADVANTAGE.md)
+for the policy-engineer framing (typed structure over fluent prose).
 
 ## 3. Read next
 
