@@ -1,0 +1,28 @@
+{
+  "local_contrast_proposals": 147,
+  "local_source_groups": 49,
+  "local_controlled_diagnostic_rows": 27,
+  "local_controlled_groups": 9,
+  "fictional_edits": 18,
+  "public_index_groups": 8,
+  "public_index_claims": 24,
+  "source_hashes_verified_locally": 49,
+  "source_spans_verified_locally": 49,
+  "claim_only_accuracy": 0.7415,
+  "excerpt_plus_claim_accuracy": 0.5714,
+  "excerpt_only_accuracy": 0.3333,
+  "folds": 5,
+  "grouped_by_speech": true,
+  "near_duplicate_screen": {
+    "review_queue_rows": 6000,
+    "cross_partition_pairs": 8993125,
+    "metric": "word-trigram TF-IDF cosine >= 0.80",
+    "flagged_pairs": 0,
+    "positive_control_passed": true,
+    "full_document_clearance": false,
+    "cross_corpus_clearance": false
+  },
+  "independent_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0
+}
