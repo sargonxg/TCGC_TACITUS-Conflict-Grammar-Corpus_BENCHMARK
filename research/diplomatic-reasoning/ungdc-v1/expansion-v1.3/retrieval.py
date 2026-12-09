@@ -22,7 +22,8 @@ def build(source, destination):
     c = sqlite3.connect(temp)
     try:
         c.executescript(
-            "CREATE TABLE docs(id TEXT UNIQUE,country TEXT,year INTEGER,sha TEXT,text TEXT,partition TEXT); "
+            "CREATE TABLE docs(id TEXT UNIQUE,country TEXT,year INTEGER,"
+            "sha TEXT,text TEXT,partition TEXT); "
             "CREATE INDEX country_year ON docs(country,year); "
             "CREATE VIRTUAL TABLE search USING fts5(text,content='docs',content_rowid='rowid');"
         )
