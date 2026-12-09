@@ -1,0 +1,16 @@
+{
+  "rows": 1200,
+  "contrast_groups": 400,
+  "template_families": 20,
+  "labels": {
+    "supported": 400,
+    "contradicted": 400,
+    "insufficient_context": 400
+  },
+  "unique_ids": true,
+  "unique_premise_claim_pairs": true,
+  "exact_spans_checked": true,
+  "independent_human_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0
+}
