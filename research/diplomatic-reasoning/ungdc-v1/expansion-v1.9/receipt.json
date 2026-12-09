@@ -1,0 +1,36 @@
+{
+  "version": "1.9",
+  "scope_controls": 40,
+  "scope_groups": 20,
+  "scope_labels": {
+    "supported": 20,
+    "not_established": 20
+  },
+  "coverage_rows_local": 2000,
+  "coverage_groups": 500,
+  "coverage_labels": {
+    "both": 500,
+    "first_only": 500,
+    "second_only": 500,
+    "neither": 500
+  },
+  "distinct_source_documents": 1000,
+  "evidence_spans_verified": 4080,
+  "archive_integrity": {
+    "previous_zips": 9,
+    "checksum_entries": 110,
+    "passed": true
+  },
+  "deterministic_normal_optimized_rebuild": true,
+  "negative_controls": {
+    "tampered_evidence": "rejected",
+    "wrong_label": "rejected"
+  },
+  "claim_only_group_invariant_ceiling": 0.25,
+  "exact_membership_oracle_accuracy": 1,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "independent_reviews": 0,
+  "scope": "Coverage diagnostic and restructured previous semantic proposals; no independent semantic evaluation or model gain. IDs must be excluded from features; public scope controls reuse v1.8 evidence and claims.",
+  "full_coverage_dataset_uploaded": false
+}
