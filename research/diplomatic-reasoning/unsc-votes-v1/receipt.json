@@ -1,0 +1,14 @@
+{
+  "documents": 210,
+  "annotations": 1656,
+  "meeting_groups": 191,
+  "unique_document_ids": 210,
+  "unique_annotation_ids": 1656,
+  "source_revision_observed": "55bd5aa5bb317a942b9229de13dca985e642a40b",
+  "revision_unchanged": true,
+  "all_answers_match_metadata_and_quarantine": true,
+  "quarantined_vote_totals": 8,
+  "excluded_rows": 1,
+  "independent_reviews": 0,
+  "training_eligible": 0
+}
