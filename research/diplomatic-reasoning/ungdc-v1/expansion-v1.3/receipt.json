@@ -1,0 +1,38 @@
+{
+  "local_full_index_speeches": 11141,
+  "groups": 600,
+  "rows": 1200,
+  "distinct_documents": 1200,
+  "source_country_codes": 186,
+  "partitions": {
+    "historical_pool": 1082,
+    "evaluation_reserve": 32,
+    "development_reserve": 60,
+    "method_shift_reserve": 26
+  },
+  "labels": {
+    "present": 600,
+    "absent": 600
+  },
+  "exact_source_checks": 1200,
+  "claim_only_upper_bound": 0.5,
+  "unfiltered_phrase_retrieval": {
+    "recall_at_1": 0.985,
+    "recall_at_10": 0.9933333333333333,
+    "mrr_at_10": 0.9885714285714285
+  },
+  "country_filtered_phrase_retrieval": {
+    "recall_at_1": 0.99,
+    "recall_at_10": 0.9933333333333333,
+    "mrr_at_10": 0.9916666666666667
+  },
+  "verified_source_hash_and_offsets": true,
+  "normalized_absence": true,
+  "matched_pair_checks": true,
+  "filter_and_invalid_input_checks": true,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "independent_reviews": 0,
+  "public_sample_rows": 2,
+  "scope": "known-item exact quotation retrieval, not semantic reasoning or independent benchmark"
+}
