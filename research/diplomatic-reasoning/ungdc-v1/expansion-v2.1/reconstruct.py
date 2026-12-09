@@ -23,11 +23,22 @@ LAST_YEAR = 2025
 SESSION_OFFSET = 1945
 PAIR_COUNT = 2
 PAIR_KEYS = {
-    "document_id", "source_sha256", "positive_start", "positive_end",
-    "alternative_start", "alternative_end", "quote_start", "quote_end",
+    "document_id",
+    "source_sha256",
+    "positive_start",
+    "positive_end",
+    "alternative_start",
+    "alternative_end",
+    "quote_start",
+    "quote_end",
 }
 ROW_KEYS = {
-    "group_id", "pairs", "source_doi", "source_license", "training_eligible", "gold_eligible",
+    "group_id",
+    "pairs",
+    "source_doi",
+    "source_license",
+    "training_eligible",
+    "gold_eligible",
 }
 LABELS = ("neither", "second_only", "first_only", "both")
 
@@ -52,8 +63,11 @@ def read_archive(path, wanted, *, expected_sha=PIN, expected_documents=EXPECTED_
                 name = member.name
                 parts = PurePosixPath(name).parts
                 require(
-                    bool(parts) and not name.startswith("/") and ".." not in parts
-                    and "\\" not in name and ":" not in name,
+                    bool(parts)
+                    and not name.startswith("/")
+                    and ".." not in parts
+                    and "\\" not in name
+                    and ":" not in name,
                     "unsafe member path",
                 )
                 require(name not in paths, "duplicate member path")
@@ -71,7 +85,8 @@ def read_archive(path, wanted, *, expected_sha=PIN, expected_documents=EXPECTED_
                 session, year, code, file_session, file_year = match.groups()
                 require(
                     int(session) == int(file_session) == int(year) - SESSION_OFFSET
-                    and year == file_year and FIRST_YEAR <= int(year) <= LAST_YEAR,
+                    and year == file_year
+                    and FIRST_YEAR <= int(year) <= LAST_YEAR,
                     "identity mismatch",
                 )
                 key = f"ungdc-v14:{code}:{int(session)}:{year}"
@@ -115,16 +130,21 @@ def validate_index(rows):
                 "source hash",
             )
             values = [
-                pair[k] for k in (
-                    "positive_start", "positive_end", "alternative_start",
-                    "alternative_end", "quote_start", "quote_end",
+                pair[k]
+                for k in (
+                    "positive_start",
+                    "positive_end",
+                    "alternative_start",
+                    "alternative_end",
+                    "quote_start",
+                    "quote_end",
                 )
             ]
             require(all(type(v) is int for v in values), "offset type")
             a, b, c, d, e, f = values
             require(
-                0 <= a <= e < f <= b and 0 <= c < d and b-a == d-c
-                and (b <= c or d <= a), "span constraints",
+                0 <= a <= e < f <= b and 0 <= c < d and b - a == d - c and (b <= c or d <= a),
+                "span constraints",
             )
     return documents
 
@@ -140,9 +160,14 @@ def reconstruct(rows, documents):
                 "document hash mismatch",
             )
             a, b, c, d, e, f = (
-                pair[k] for k in (
-                    "positive_start", "positive_end", "alternative_start",
-                    "alternative_end", "quote_start", "quote_end",
+                pair[k]
+                for k in (
+                    "positive_start",
+                    "positive_end",
+                    "alternative_start",
+                    "alternative_end",
+                    "quote_start",
+                    "quote_end",
                 )
             )
             require(max(b, d, f) <= len(text), "out-of-bounds span")
@@ -151,7 +176,7 @@ def reconstruct(rows, documents):
             parts.append((quote, positive, alternative))
         for first, second in itertools.product((False, True), repeat=2):
             flags = (first, second)
-            label = LABELS[2*first+second]
+            label = LABELS[2 * first + second]
             inputs = {
                 "question": QUESTION,
                 "pairs": [
@@ -160,8 +185,11 @@ def reconstruct(rows, documents):
                 ],
             }
             yield {
-                "group_id": row["group_id"], "label": label, "input": inputs,
-                "training_eligible": False, "gold_eligible": False,
+                "group_id": row["group_id"],
+                "label": label,
+                "input": inputs,
+                "training_eligible": False,
+                "gold_eligible": False,
             }
 
 
