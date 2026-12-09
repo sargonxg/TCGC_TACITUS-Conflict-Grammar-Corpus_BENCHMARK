@@ -1,0 +1,45 @@
+{
+  "version": "1.5",
+  "local_tests": {
+    "normal": 13,
+    "optimized": 13
+  },
+  "api_smoke": {
+    "corpus_documents": 11141,
+    "requests": 32,
+    "distinct_queries": 8,
+    "concurrent_workers": 4,
+    "retrieval_hits": 96,
+    "exact_citations_verified": 96,
+    "median_search_ms": 52.31578000029913,
+    "max_search_ms": 1128.114948000075,
+    "scope": "local in-process WSGI concurrency, not production load test"
+  },
+  "overlap_screen": {
+    "documents": 11141,
+    "shingle_size": 5,
+    "bottom_k": 64,
+    "min_shared": 16,
+    "common_posting_cap": 128,
+    "common_postings_ignored": 45,
+    "candidate_pairs_with_any_shared_hash": 146779,
+    "candidate_pairs_exactly_scored": 1,
+    "flagged_pairs": 0,
+    "max_exact_candidate_jaccard": 0.10520186335403726,
+    "positive_control_passed": true,
+    "full_clearance": false
+  },
+  "training_admission": "unchanged; no authorization",
+  "local_environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5"
+  },
+  "local_code_sha256": {
+    "evidence_api.py": "331eaca16cf74d22f44afb382b214553b94b468f80b044c9499cfe34a7323f7c",
+    "test_evidence_api.py": "e2377f6d0b5c0af2f4b36756fc3ea1645fdb30337c837ecb8cfad2f6dfbf1979",
+    "overlap.py": "664c75e532aa8d5d70aa37f7c4806040a2a7ee6717587fe88c63aa21cf387dd0",
+    "retrieval.py": "6b5a5dbd573c05f1a37a6f9107c86739e91cc0a99dfe0c3b4ec70973fcde01f4",
+    "smoke.py": "3f41f736cc88f365388be92b19d46d59d89c3ca89d1414a5495a1cfd5013e355"
+  }
+}
