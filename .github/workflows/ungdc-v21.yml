@@ -1,0 +1,51 @@
+name: UNGDC v2.1 reconstruction
+on:
+  push:
+    paths:
+      - 'research/diplomatic-reasoning/ungdc-v1/expansion-v2.1/*.py'
+      - '.github/workflows/ungdc-v21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: research/diplomatic-reasoning/ungdc-v1/expansion-v2.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v test_reconstruct
+      - run: python -O -m unittest -v test_reconstruct
+  format-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.17.6
+      - name: Generate formatting diagnostic without repository writes
+        working-directory: research/diplomatic-reasoning/ungdc-v1/expansion-v2.1
+        shell: bash
+        run: |
+          ruff check --fix reconstruct.py test_reconstruct.py || true
+          ruff format reconstruct.py test_reconstruct.py
+          python - <<'PY'
+          import base64
+          import json
+          from pathlib import Path
+          for name in ("reconstruct.py", "test_reconstruct.py"):
+              print("V21_PATCH " + json.dumps({"path":name,"base64":base64.b64encode(Path(name).read_bytes()).decode()}))
+          PY
+          ruff check reconstruct.py test_reconstruct.py
