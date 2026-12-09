@@ -2,6 +2,32 @@
 
 This is a source-linked review seed of 24 AI-proposed annotations across eight real GOV.UK document groups reused from [TACITUS Civic Benchmark](https://huggingface.co/datasets/Giuliocc/tacitus-civic-benchmark), not new independent evidence. Seven groups concern government/civic processes and one diplomacy (Lebanon). All cases are ineligible for training and gold evaluation; the existing civic pilot is not an independent test for these derived cases. The exact Unicode code-point evidence offsets were checked when creating the seed. Original source URLs, publisher, date, attribution and hashes are preserved. Contains public sector information licensed under [OGL 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); source exclusions apply.
 
+## Expansion status — 9 December 2026
+
+This is an expanding development program, not a finished validated benchmark. The original 24 source-linked review cases remain quarantined.
+
+| Release | Actual size | Intended capability | Admission |
+|---|---:|---|---|
+| [Contrast suite v1](contrast-v1/) | 1,200 fictional cases; 400 contrast groups, 20 template families | modality, conditionality, attribution, evidence entailment and abstention | diagnostic only, pending independent review |
+| [UNSC voting QA v1](unsc-votes-v1/) | 210 upstream records; 1,656 deterministic metadata QA annotations; 191 meeting groups | retrieval, vote attribution, dates and evidence-grounded QA | quarantine; official record verification pending |
+
+Neither release has independently reviewed gold labels or training-admitted rows. The two suites contain 2,856 new annotations, not 2,856 independent political documents. No fine-tuning or performance improvement is claimed.
+
+## Simulated multidisciplinary review and release gates
+
+These are internal critical-review perspectives, not actual professors' reviews or endorsements.
+
+| Review perspective | Main criticism | Release gate / mitigation |
+|---|---|---|
+| NLP / evaluation | Template leakage and shortcuts inflate scores | Equal label per identical hypothesis, exact-span checks implemented; require claim-only and premise-only baselines, whole template/topic holdouts, independent authentic test |
+| Political science | Vote is not preference; speech is not commitment | Scope labels to explicit source text or metadata; do not infer motives or compliance; require codebook, double annotation and contested cases |
+| International law | Operative language does not establish binding force without instrument context | Require instrument type, adoption status, operative paragraph, legal context; abstain where not established |
+| Data engineering | Unpinned viewer, duplicate events, rights and missing fields | Record observed upstream head, group by meeting/date, field validation, counts and source links implemented; require pinned parquet reproduction and cross-dataset near-duplicate audit |
+| Applied ML | More rows do not prove better models | Freeze authentic expert test, compare unchanged baseline and data-ablation variants; use identical budget, macro-F1, contrast consistency, selective risk, calibration, latency, cost and group bootstrap intervals |
+| Research ethics | Model labels may reproduce framing bias | Separate model proposals, deterministic labels and human gold; record individual judgments and adjudication; report coverage and uncertainty by region/language |
+
+Methods: [CheckList](https://aclanthology.org/2020.acl-main.442/), [Contrast Sets](https://aclanthology.org/2020.findings-emnlp.117/), [FEVER](https://aclanthology.org/N18-1074/), [Datasheets for Datasets](https://doi.org/10.1145/3458723). Authentic expansion priority: [UNGDC v14](https://doi.org/10.7910/DVN/0TJX8Y), then adopted Security Council records to balance the veto-only slice, official vote cross-checks, source-specific rights clearance and real document-level reasoning. Do not train on quarantine. No external endorsement or benchmark score is claimed.
+
 ## Annotation protocol
 Two blinded independent reviewers label each proposition and select evidence spans, answer the question, supply rationale, and indicate ambiguity. Preserve individual judgments and adjudicate disagreement before any gold admission. Separate intent, request, normative claim, support, reported completed action, commitment, projection, constraint, condition, and unknown. Never infer bindingness, motive or implementation from silence. Report macro-F1 by class, exact span F1, abstention and calibration, with document-level uncertainty. Freeze train/dev/test by document, event, source family and time; no tuning on held-out cases.
 
