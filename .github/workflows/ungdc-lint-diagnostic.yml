@@ -1,0 +1,38 @@
+name: UNGDC lint remediation diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/ungdc-lint-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff
+      - name: Generate scoped formatting patch (no repository writes)
+        shell: bash
+        run: |
+          set -e
+          root=research/diplomatic-reasoning/ungdc-v1
+          files=("$root/expansion-v1.3/retrieval.py" "$root/expansion-v1.4/boundary.py" "$root/expansion-v1.4/retrieval.py" "$root/expansion-v1.5/evidence_api.py" "$root/expansion-v1.5/overlap.py" "$root/expansion-v1.5/retrieval.py" "$root/expansion-v1.5/test_evidence_api.py")
+          ruff check --fix "${files[@]}" || true
+          ruff format "${files[@]}"
+          ruff check --output-format=json "${files[@]}" > remaining.json || true
+          python - <<'PY'
+          import base64, json, pathlib, subprocess
+          for filename in subprocess.check_output(["git", "diff", "--name-only"], text=True).splitlines():
+              path = pathlib.Path(filename)
+              if path.suffix != ".py" or not str(path).startswith("research/diplomatic-reasoning/ungdc-v1/"):
+                  raise SystemExit("Unexpected path")
+              encoded = base64.b64encode(path.read_bytes()).decode()
+              print("UNGDC_PATCH " + json.dumps({"path": filename, "base64": encoded}))
+          for diagnostic in json.loads(pathlib.Path("remaining.json").read_text()):
+              print("UNGDC_DIAGNOSTIC " + json.dumps({k: diagnostic[k] for k in ("code", "filename", "location", "message")}))
+          PY
