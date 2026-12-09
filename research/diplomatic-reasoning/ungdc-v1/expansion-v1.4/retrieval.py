@@ -32,7 +32,8 @@ def build(source, destination):
     c = sqlite3.connect(temp)
     try:
         c.executescript(
-            "CREATE TABLE docs(id TEXT UNIQUE,country TEXT,year INTEGER,sha TEXT,text TEXT,partition TEXT); "
+            "CREATE TABLE docs(id TEXT UNIQUE,country TEXT,year INTEGER,"
+            "sha TEXT,text TEXT,partition TEXT); "
             "CREATE INDEX country_year ON docs(country,year); "
             "CREATE VIRTUAL TABLE search USING fts5(text,content='docs',content_rowid='rowid');"
         )
@@ -73,7 +74,10 @@ def search(db, query, country=None, start=None, end=None, limit=10, phrase=False
         raise ValueError("limit must be an integer from 1 to 100")
     if not isinstance(query, str) or len(query) > MAX_QUERY_LENGTH:
         raise ValueError("invalid query length or type")
-    if any(v is not None and (type(v) is not int or not MIN_YEAR <= v <= MAX_YEAR) for v in (start, end)):
+    if any(
+        v is not None and (type(v) is not int or not MIN_YEAR <= v <= MAX_YEAR)
+        for v in (start, end)
+    ):
         raise ValueError("year must be 1946-2025")
     if start is not None and end is not None and start > end:
         raise ValueError("reversed year range")
