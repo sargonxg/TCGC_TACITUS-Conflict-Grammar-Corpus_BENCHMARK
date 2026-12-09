@@ -1,0 +1,29 @@
+{
+  "version": "1.6",
+  "archive_sha256": "55077dccf7242cdf544aa95c4797c68e443b0c37344c9c112a2e2392ddfcf8e5",
+  "archive_md5": "81bdd06086d9e7c4e67026acb7325df3",
+  "source_doi": "https://doi.org/10.7910/DVN/0TJX8Y",
+  "source_license": "CC0-1.0",
+  "original_speeches_verified": 11141,
+  "utf8_bytes": 201879581,
+  "catalog_sha256": "3a7da4d2047958460aac4667e78f3d87a89aa9933724c497a1a9b798a21a3c22",
+  "catalog_gzip_bytes": 947109,
+  "catalog_reproducible_normal_and_optimized": true,
+  "sessions": 80,
+  "metadata": {
+    "unique": 11046,
+    "missing": 78,
+    "ambiguous": 17
+  },
+  "training_eligible": 0,
+  "publisher_manifest_verified": false,
+  "scope": "local source archive compared to all transformed speech text; public session aggregates only",
+  "full_catalog_uploaded": false,
+  "full_speech_corpus_uploaded": false,
+  "previous_ci_runs": {
+    "core": 48388724841,
+    "docs": 48388724749,
+    "api": 48388725163,
+    "conclusion": "success"
+  }
+}
