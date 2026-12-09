@@ -124,6 +124,7 @@ def method(year):
         else "publisher_processed_official_written_transcripts"
     )
 
+
 def load_speaker_metadata(xlsx):
     book = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     ws = book["Sheet1"]
