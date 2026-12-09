@@ -1,0 +1,39 @@
+{
+  "scope": "UNGDC v1–v1.4 engineering, not whole TACITUS portfolio",
+  "previous_zip_crc_checks": 4,
+  "legacy_checksums": {
+    "v1_1": 19,
+    "v1_2": 20,
+    "v1_3": 9
+  },
+  "verified_speeches": 11141,
+  "verified_candidates": 25924,
+  "verified_semantic_seed_links": 24,
+  "verified_queue": 6000,
+  "training_export": 0,
+  "training_export_exit_code": 2,
+  "unit_tests": 42,
+  "unit_tests_optimized": 42,
+  "rebuilt_index_integrity": "pass",
+  "attribution_rows": 1200,
+  "groups": 600,
+  "boundary_repairs": 4,
+  "old": {
+    "unfiltered_r1": 0.985,
+    "filtered_r1": 0.99,
+    "r10": 0.9933333333333333
+  },
+  "new": {
+    "unfiltered_r1": 0.9916666666666667,
+    "filtered_r1": 0.9966666666666667,
+    "r10": 1
+  },
+  "regenerated_groups": 600,
+  "regenerated_r10": 1,
+  "publication_dry_run": "pass",
+  "independent_human_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "scope_of_metrics": "known-item retrieval with corrected queries on same document cohort, not model improvement",
+  "full_local_bundle_uploaded": false
+}
