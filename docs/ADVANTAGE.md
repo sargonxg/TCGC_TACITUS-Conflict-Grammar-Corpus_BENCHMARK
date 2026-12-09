@@ -32,7 +32,7 @@ pytest -q tests/test_schema.py tests/test_validate.py
 
 Expected sample validate footer: `ok=True  warnings=False`.
 
-See also: [TOUR.md](TOUR.md), [quickstart.md](quickstart.md), [../RESULTS.md](../RESULTS.md).
+See also: [TOUR.md](TOUR.md), [quickstart.md](quickstart.md), [Results](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/blob/main/RESULTS.md).
 
 ## Optional ML extras
 
