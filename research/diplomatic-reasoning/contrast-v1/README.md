@@ -1,0 +1,12 @@
+# Diplomatic reasoning contrast suite v1 — expanding development dataset
+
+**Purpose:** diagnose diplomatic modality, attribution, conditions, negation, institutional action, commitments, timing and abstention in TACITUS evidence models and Dialectica. This is an original fictional controlled suite, not imported political history, not human gold, not a release-ready training dataset. 1,200 rows = 20 authored semantic families × 20 fictional agenda topics × 3 labels (400 each). There are only 400 contrast groups and 20 template families: do not report 1,200 independent observations. Each group shares exactly one hypothesis; premises vary to support, contradict or leave it unresolved. Insufficient context has null evidence. Never use this suite as proof of real-world model improvement. Rows are quarantined pending independent review and leakage audit. 
+
+## Expected capabilities
+Evidence verification grounded in the supplied text, distinguish adoption from consultation, support from binding commitment, attributed versus own position, procedural progress versus completion, funding proposal versus disbursement, and deadline discussion versus acceptance. Scope is textual entailment of attributed statements, not external factual verification, legal validity or motives.
+
+## Reproducibility
+Run `node generate.mjs > contrast.jsonl`. Shards are contiguous blocks of the deterministic output. Run `python audit.py` to check counts, IDs, contrast groups, evidence spans, class balance, no train/gold promotion and exact row equality with the generator if Node is present. The corpus is deliberately templated; lexical shortcuts remain likely. A claim-only classifier must be measured and a premise-only baseline compared; evaluate entire unseen templates and authentic documents, not random rows. This suite must not enter the same train and evaluation pipeline. For training consider reviewed variants only after separate authentic evaluation is frozen. No political party/real country names were invented or attributed.
+
+## Expansion and admission
+Add new independent source families, multilingual authentic text with rights, and human-adjudicated questions. Keep template families together; report results with group bootstrap and contrast consistency. Use as a stress/diagnostic pool; the actual scientific flagship will be authentic source-based and separately reviewed. See ../README.md.
