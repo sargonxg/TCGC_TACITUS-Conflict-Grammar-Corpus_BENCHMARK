@@ -1,12 +1,21 @@
 """Download explicitly approved files from a pinned Dataverse release.
 No automatic redistribution: inspect the manifest and file-level rights first.
 """
-import argparse, hashlib, json, pathlib, urllib.request, urllib.parse
+
+import argparse
+import hashlib
+import json
+import pathlib
+import urllib.parse
+import urllib.request
+
 API = "https://dataverse.harvard.edu/api"
+
 
 def fetch(url):
     with urllib.request.urlopen(url, timeout=120) as response:
         return response.read()
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -35,12 +44,21 @@ def main():
             raise ValueError("Upstream checksum mismatch")
         target = a.out / (str(file_id) + "-" + pathlib.Path(metadata["filename"]).name)
         target.write_bytes(data)
-        (a.out / f"{file_id}.receipt.json").write_text(json.dumps({
-            "doi": a.doi, "version": a.version, "file_id": file_id,
-            "sha256": hashlib.sha256(data).hexdigest(), "source_metadata": entry,
-            "redistribution_status": "not_reviewed"
-        }, indent=2))
+        (a.out / f"{file_id}.receipt.json").write_text(
+            json.dumps(
+                {
+                    "doi": a.doi,
+                    "version": a.version,
+                    "file_id": file_id,
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                    "source_metadata": entry,
+                    "redistribution_status": "not_reviewed",
+                },
+                indent=2,
+            )
+        )
     print("Manifest saved. Explicit file IDs required for download; no publication performed.")
+
 
 if __name__ == "__main__":
     main()
