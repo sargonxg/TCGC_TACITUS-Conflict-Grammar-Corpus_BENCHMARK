@@ -1,4 +1,5 @@
 """Small portable reconstruction regression fixtures."""
+
 import hashlib
 import io
 import tarfile
@@ -17,7 +18,7 @@ class ReconstructionTests(unittest.TestCase):
         self.text = "régime 🇺🇳 abcdWXYZ"
         self.digest = hashlib.sha256(self.text.encode()).hexdigest()
         self.keys = ["ungdc-v14:ITA:1:1946", "ungdc-v14:FRA:1:1946"]
-        self.docs = {key: (self.text, self.digest) for key in self.keys}
+        self.docs = dict.fromkeys(self.keys, (self.text, self.digest))
         self.rows = [
             {
                 "group_id": "fixture",
