@@ -1,0 +1,46 @@
+[
+  {
+    "document_id": "ungdc-v14:CUB:36:1981",
+    "old_span": [
+      32603,
+      32684
+    ],
+    "new_span": [
+      32594,
+      32684
+    ]
+  },
+  {
+    "document_id": "ungdc-v14:BHS:48:1993",
+    "old_span": [
+      6057,
+      6154
+    ],
+    "new_span": [
+      6054,
+      6154
+    ]
+  },
+  {
+    "document_id": "ungdc-v14:ROU:13:1958",
+    "old_span": [
+      2739,
+      2820
+    ],
+    "new_span": [
+      2737,
+      2820
+    ]
+  },
+  {
+    "document_id": "ungdc-v14:TZA:72:2017",
+    "old_span": [
+      10703,
+      10786
+    ],
+    "new_span": [
+      10703,
+      10787
+    ]
+  }
+]
