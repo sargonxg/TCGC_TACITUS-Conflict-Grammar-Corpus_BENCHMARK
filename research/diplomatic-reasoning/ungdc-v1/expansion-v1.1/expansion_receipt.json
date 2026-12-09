@@ -1,0 +1,28 @@
+{
+  "speech_count": 11141,
+  "source_candidate_count": 25924,
+  "queue_count": 6000,
+  "cue_nominations": 5000,
+  "uncued_nominations": 1000,
+  "unique_queue_speeches": 4286,
+  "semantic_proposals": 36,
+  "qa_proposals": 72,
+  "exact_source_span_checks": 6000,
+  "semantic_proposals_exact_source_checks": 36,
+  "normalized_exact_duplicate_speech_groups": 0,
+  "cross_partition_exact_long_paragraph_groups": 0,
+  "cross_partition_exact_candidate_excerpt_groups": 0,
+  "near_duplicate_audit_complete": false,
+  "cross_corpus_audit_complete": false,
+  "opaque_reviewer_cards": 6000,
+  "admission_unit_tests_passed": 10,
+  "admission_real_queue_exported": 0,
+  "independent_human_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "publication": {
+    "this_index": 36,
+    "full_queue_uploaded": false,
+    "full_speeches_uploaded": false
+  }
+}
