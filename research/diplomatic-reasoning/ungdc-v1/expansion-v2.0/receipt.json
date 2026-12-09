@@ -1,0 +1,62 @@
+{
+  "version": "2.0",
+  "source_archive_sha256": "55077dccf7242cdf544aa95c4797c68e443b0c37344c9c112a2e2392ddfcf8e5",
+  "uniform_rows": 2000,
+  "uniform_groups": 500,
+  "cue_matched_rows": 84,
+  "cue_matched_groups": 21,
+  "cue_matched_groups_overlap_uniform": true,
+  "source_spans_verified": 4168,
+  "projection_inputs_validated": 2084,
+  "projection_tests_normal": 9,
+  "projection_tests_optimized": 9,
+  "optimized_rebuild_byte_identical": true,
+  "deterministic_gzip": "mtime=0, same-environment equality and roundtrip",
+  "catalog_records": 11141,
+  "session_profiles": 80,
+  "country_profiles": 200,
+  "speaker_status": {
+    "unique": 11046,
+    "missing": 78,
+    "ambiguous": 17
+  },
+  "grouped_folds": 5,
+  "metrics": {
+    "original": {
+      "offset_grid_rule": 0.991,
+      "offset_only": 0.255,
+      "offset_modulo_137": 0.991,
+      "length_only": 0.25,
+      "quote_only": 0.25,
+      "excerpt_only": 0.363,
+      "row_index_mod4": 0.2385,
+      "exact_membership": 1
+    },
+    "uniform": {
+      "offset_grid_rule": 0.247,
+      "offset_only": 0.2655,
+      "offset_modulo_137": 0.253,
+      "length_only": 0.25,
+      "quote_only": 0.25,
+      "excerpt_only": 0.3645,
+      "row_index_mod4": 0.2355,
+      "exact_membership": 1
+    },
+    "cue_matched": {
+      "offset_grid_rule": 0.25,
+      "offset_only": 0.27380952380952384,
+      "offset_modulo_137": 0.25,
+      "length_only": 0.25,
+      "quote_only": 0.25,
+      "excerpt_only": 0.25,
+      "row_index_mod4": 0.2261904761904762,
+      "exact_membership": 1
+    }
+  },
+  "public_pointer_groups": 21,
+  "full_dataset_uploaded": false,
+  "independent_human_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "scope": "Development diagnostics; not semantic accuracy. Hard cohort overlaps uniform; never split separately."
+}
