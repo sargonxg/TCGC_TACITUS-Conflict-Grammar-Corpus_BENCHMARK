@@ -1,0 +1,32 @@
+name: UNGDC v1.5 evidence API regression
+on:
+  push:
+    paths:
+      - 'research/diplomatic-reasoning/ungdc-v1/expansion-v1.5/**'
+      - '.github/workflows/ungdc-v15.yml'
+  pull_request:
+    paths:
+      - 'research/diplomatic-reasoning/ungdc-v1/expansion-v1.5/**'
+      - '.github/workflows/ungdc-v15.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: research/diplomatic-reasoning/ungdc-v1/expansion-v1.5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v test_evidence_api
+      - run: python -O -m unittest -v test_evidence_api
