@@ -18,6 +18,10 @@ MAX_MEMBERS = 25000
 MAX_MEMBER_BYTES = 2_000_000
 MAX_TOTAL_BYTES = 256_000_000
 EXPECTED_DOCUMENTS = 11141
+FIRST_YEAR = 1946
+LAST_YEAR = 2025
+SESSION_OFFSET = 1945
+PAIR_COUNT = 2
 PAIR_KEYS = {
     "document_id", "source_sha256", "positive_start", "positive_end",
     "alternative_start", "alternative_end", "quote_start", "quote_end",
@@ -66,8 +70,8 @@ def read_archive(path, wanted, *, expected_sha=PIN, expected_documents=EXPECTED_
                 require(match is not None, "unexpected file: " + name)
                 session, year, code, file_session, file_year = match.groups()
                 require(
-                    int(session) == int(file_session) == int(year) - 1945
-                    and year == file_year and 1946 <= int(year) <= 2025,
+                    int(session) == int(file_session) == int(year) - SESSION_OFFSET
+                    and year == file_year and FIRST_YEAR <= int(year) <= LAST_YEAR,
                     "identity mismatch",
                 )
                 key = f"ungdc-v14:{code}:{int(session)}:{year}"
@@ -96,7 +100,7 @@ def validate_index(rows):
         groups.add(gid)
         require(row["source_doi"] == DOI and row["source_license"] == LICENSE, "source rights")
         require(row["training_eligible"] is False and row["gold_eligible"] is False, "eligibility")
-        require(isinstance(row["pairs"], list) and len(row["pairs"]) == 2, "pair count")
+        require(isinstance(row["pairs"], list) and len(row["pairs"]) == PAIR_COUNT, "pair count")
         for pair in row["pairs"]:
             require(set(pair) == PAIR_KEYS, "unexpected pair fields")
             doc = pair["document_id"]
