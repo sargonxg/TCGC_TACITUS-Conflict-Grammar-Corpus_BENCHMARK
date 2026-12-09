@@ -1,0 +1,59 @@
+{
+  "source": "Jankin, Slava; Baturo, Alexander; Dasandi, Niheer, 2017, United Nations General Debate Corpus 1946-2025, https://doi.org/10.7910/DVN/0TJX8Y, Harvard Dataverse, V14",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "input_sha256": {
+    "UNGDC_1946-2025.tar.gz": "55077dccf7242cdf544aa95c4797c68e443b0c37344c9c112a2e2392ddfcf8e5",
+    "Speakers_by_session.xlsx": "1ab9a073a67cea005dec17de93fb5b8bd0215bbaca1476f735532bf0268a7dbb",
+    "README.txt": "1f1d7e706d43605d2d90ff93591c38db4060c648063115fb8a8b998f05401536"
+  },
+  "output_sha256": {
+    "review_candidates.jsonl.gz": "29b1ffc28d4ee2cd3233b4a2e3adced0c1af7995d17fe3ca47f750a6bb55f75d",
+    "speaker_unmatched.jsonl.gz": "8a38bb83ff479d6833c37ae6b7140f6979921fb1a97763b4ea99fbe843cfe266",
+    "speeches.jsonl.gz": "bb3b20c45bd4b789a352bfe4031e312873b47a1a012dd7a76c82c9ad6a5a20c4"
+  },
+  "speeches": 11141,
+  "source_country_codes": 200,
+  "speaker_workbook_rows": 11134,
+  "speaker_join": {
+    "unique": 11046,
+    "missing": 78,
+    "ambiguous": 17
+  },
+  "unmatched_workbook_keys": 54,
+  "exact_duplicate_speeches": 0,
+  "empty_speeches": 0,
+  "characters": 201620853,
+  "temporal_reserves": {
+    "historical_pool": 9792,
+    "development_reserve": 582,
+    "evaluation_reserve": 385,
+    "method_shift_reserve": 382
+  },
+  "candidate_count": 25924,
+  "cue_counts": {
+    "reported_action": 642,
+    "opposition": 1222,
+    "conditionality": 4253,
+    "expressed_support": 4862,
+    "attribution": 2392,
+    "temporal_change": 4914,
+    "normative_position": 1289,
+    "uncertainty": 113,
+    "constraint": 1516,
+    "commitment": 397,
+    "announced_intention": 928,
+    "request": 3396
+  },
+  "semantic_proposals": 24,
+  "independent_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "executed_audit": {
+    "speech_hashes_verified": 11141,
+    "exact_excerpt_and_cue_spans_verified": 25924,
+    "semantic_seed_links_verified": 24,
+    "status": "passed_structural_checks_only"
+  },
+  "publication_status": "full package built and audited in local staging; GitHub documentation only; Hugging Face data upload not verified"
+}
