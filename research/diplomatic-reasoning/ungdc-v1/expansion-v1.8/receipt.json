@@ -1,0 +1,19 @@
+{
+  "version": "1.8",
+  "groups": 20,
+  "comparison_questions": 20,
+  "scope_questions": 20,
+  "distinct_documents": 40,
+  "original_archive_spans_verified": 40,
+  "relations": {
+    "continuity": 16,
+    "reported_development": 2,
+    "different_issue": 2
+  },
+  "normal_optimized_rebuild_identical": true,
+  "tampered_evidence_rejected": true,
+  "independent_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "scope": "Purposive, imbalanced pilot; continuity means shared stated position in the supplied passages, not continuous real-world policy; all scope probes intentionally not established by evidence. Not a benchmark or fine-tuning release."
+}
