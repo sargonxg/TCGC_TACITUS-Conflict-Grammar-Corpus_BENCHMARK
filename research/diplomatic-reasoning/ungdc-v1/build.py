@@ -164,6 +164,23 @@ def load_speeches(archive):
     return docs, ignored
 
 
+def find_cue_families(text):
+    # Match across source line-wraps via regex whitespace substitution, with raw offsets
+    # retained.
+    lower = text.lower()
+    if len(lower) != len(text):
+        lower = text.translate(
+            str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+        )
+    by_family = collections.defaultdict(list)
+    for prefix in PREFIX_RE.finditer(lower):
+        for family in PREFIX_INDEX[prefix.group()]:
+            hit = PATTERNS[family].match(lower, prefix.start())
+            if hit:
+                by_family[family].append(hit)
+    return by_family
+
+
 def write_corpus(out, docs, metadata):
     hashes = collections.Counter(sha(raw) for _, raw, _ in docs.values())
     year_counts = collections.Counter()
@@ -228,19 +245,7 @@ def write_corpus(out, docs, metadata):
             dump(sf, record)
             if is_empty or isdup:
                 continue
-            # Match across source line-wraps via regex whitespace substitution, with raw offsets
-            # retained.
-            lower = text.lower()
-            if len(lower) != len(text):
-                lower = text.translate(
-                    str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
-                )
-            by_family = collections.defaultdict(list)
-            for prefix in PREFIX_RE.finditer(lower):
-                for family in PREFIX_INDEX[prefix.group()]:
-                    hit = PATTERNS[family].match(lower, prefix.start())
-                    if hit:
-                        by_family[family].append(hit)
+            by_family = find_cue_families(text)
             for family, hits in by_family.items():
                 # At most one nomination per family per speech, selected deterministically rather
                 # than first occurrence.

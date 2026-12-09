@@ -4,6 +4,8 @@ This is a source-linked review seed of 24 AI-proposed annotations across eight r
 
 ## Expansion status — 9 December 2026
 
+**New authentic corpus:** [UNGDC v1](ungdc-v1/) — full 11,141-speech CC0 V14 local build, 25,924 exact-span lexical review candidates, 24 model-proposed semantic judgments; structural audit passed. [Hugging Face staging](https://huggingface.co/datasets/tacitusme/ungdc-diplomatic-reasoning) contains reproduction code and documentation, not yet the complete data. Zero training-admitted records.
+
 This is an expanding development program, not a finished validated benchmark. The original 24 source-linked review cases remain quarantined.
 
 | Release | Actual size | Intended capability | Admission |
