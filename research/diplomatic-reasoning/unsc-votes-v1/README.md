@@ -1,0 +1,12 @@
+# TACITUS Security Council Voting QA v1 — expanding development dataset
+
+Imported structured factual metadata from [UNSC-Bench/UNSC-Bench](https://huggingface.co/datasets/UNSC-Bench/UNSC-Bench), vetoed configuration, 211 input rows, 210 admitted source records, 1 excluded. These produce 1,656 deterministic metadata QA annotations grouped into 191 meeting/date groups. This is **not** independent human annotation or verification against official UN records. The upstream card declares CC BY 4.0; preserve attribution and links. No resolution/meeting text is redistributed. Original source references are retained, but have not been individually checked. Viewer metadata was retrieved from the default revision; head 55bd5aa5bb317a942b9229de13dca985e642a40b was observed before and after acquisition, not a cryptographic proof of viewer snapshot identity.
+
+## Objective
+Train/evaluate structured retrieval and answer grounding, source attribution, veto identification, dates, and recorded vote counts, not political preferences or causal interpretation. No model should infer a country's wider position from a recorded vote. The outcome is constant in this slice; it must not be used as an adoption-prediction benchmark. Pair with adopted resolutions and independently verified official vote records; no random row splits; use meeting/document/time group holdouts. Eight records have inconsistent or incomplete vote count metadata and no count QA; one row excluded for required metadata checks. The upstream source selection is not a representative sample of all UNSC votes.
+
+## Admission gates
+Quarantined: zero independent human reviews; zero rows eligible for training or gold. Verify source rights, compare against UN Digital Library meeting records, normalize historical actors without overwriting source codes, resolve amendments and separate votes, add adopted counterparts, and check overlap with existing TACITUS datasets before promotion. QA labels are deterministic copies of metadata, not complex reasoning judgments. Train only with evidence fields excluded from target leakage and compare with a deterministic database query baseline. Use source-aware multi-document tasks for actual reasoning. 
+
+## Audit
+See receipt.json and audit.py. Exact field-to-answer equality, unique IDs, counts and quarantine were checked after reading committed files. Source attribution: UNSC-Bench/UNSC-Bench (CC BY 4.0 as declared in upstream card), UN Digital Library and UN Peace and Security Data Hub. Derived QA and filtering by TACITUS; no endorsement implied.
