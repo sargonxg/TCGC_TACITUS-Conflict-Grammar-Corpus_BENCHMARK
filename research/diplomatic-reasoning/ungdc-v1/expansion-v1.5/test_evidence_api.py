@@ -17,7 +17,8 @@ class EvidenceAPI(unittest.TestCase):
         self.text = "A régime supports United Nations peacekeeping. It is a proposal."
         with closing(sqlite3.connect(self.db)) as c:
             c.executescript(
-                "CREATE TABLE docs(id TEXT UNIQUE,country TEXT,year INTEGER,sha TEXT,text TEXT,partition TEXT); "
+                "CREATE TABLE docs(id TEXT UNIQUE,country TEXT,year INTEGER,"
+                "sha TEXT,text TEXT,partition TEXT); "
                 "CREATE VIRTUAL TABLE search USING fts5(text,content='docs',content_rowid='rowid');"
             )
             c.execute(
