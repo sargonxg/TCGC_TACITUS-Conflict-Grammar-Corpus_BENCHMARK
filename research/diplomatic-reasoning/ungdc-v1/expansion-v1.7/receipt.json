@@ -1,0 +1,25 @@
+{
+  "version": "1.7",
+  "source_speeches": 11141,
+  "source_code_profiles_local": 200,
+  "metadata_review_pointers_published": 95,
+  "metadata_proposal_counts": {
+    "equivalent_metadata_rows": 7,
+    "candidate_crosswalk_join": 31,
+    "conflicting_metadata_rows": 10,
+    "unresolved_missing": 47
+  },
+  "temporal_tasks_local": 1000,
+  "temporal_groups_local": 500,
+  "distinct_temporal_speeches": 1000,
+  "verified_evidence_references": 2000,
+  "verified_metadata_issues": 95,
+  "normal_and_optimized_audit": "pass",
+  "deterministic_rebuild": "pass",
+  "negative_control_altered_answer": "rejected",
+  "independent_reviews": 0,
+  "training_eligible": 0,
+  "gold_eligible": 0,
+  "scope": "metadata diagnostics; explicit years, not independent semantic reasoning benchmark",
+  "full_corpus_uploaded": false
+}
