@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "scope": "Current three published diplomatic diagnostic families only; other TACITUS datasets not audited here",
+  "datasets": [
+    {
+      "id": "tacitusme/diplomatic-contrast-diagnostics",
+      "origin": "original fictional TACITUS templates",
+      "source_license": "CC-BY-NC-SA-4.0",
+      "fields": {
+        "text, claim, evidence, annotations": "TACITUS original material; CC-BY-NC-SA-4.0 where copyright applies",
+        "id, offsets, grouping": "derived metadata; retain attribution"
+      },
+      "attribution": "Giulio Catanzariti / TACITUS 2026",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "training_eligible": false
+    },
+    {
+      "id": "tacitusme/security-council-vote-diagnostics",
+      "origin": "UNSC-Bench/UNSC-Bench vetoed config",
+      "source_license": "CC-BY-4.0 as declared by upstream; underlying rights unverified",
+      "fields": {
+        "metadata, source_url, upstream fields": "upstream attributed metadata",
+        "annotations, QA formulation, selection": "TACITUS contributions CC-BY-NC-SA-4.0 where applicable; no additional restrictions on independently obtained upstream material"
+      },
+      "attribution": "UNSC-Bench/UNSC-Bench; UN Digital Library; UN Peace and Security Data Hub; derived QA by TACITUS",
+      "rights_uri": "https://huggingface.co/datasets/tacitusme/security-council-vote-diagnostics/blob/main/RIGHTS.md",
+      "training_eligible": false
+    },
+    {
+      "id": "tacitusme/ungdc-diplomatic-reasoning",
+      "origin": "UNGDC V14",
+      "source_license": "CC0-1.0 per supplied upstream documentation",
+      "fields": {
+        "original speeches and exact excerpts": "CC0 source material",
+        "derived data and labels": "CC0 to extent TACITUS holds rights, per published dataset license; no blanket relicensing of software or other source corpora"
+      },
+      "attribution": "Jankin, Baturo and Dasandi; UN General Debate Corpus V14; preserve upstream citations",
+      "rights_uri": "https://doi.org/10.7910/DVN/0TJX8Y",
+      "training_eligible": false,
+      "publisher_manifest_verified": false
+    }
+  ]
+}
