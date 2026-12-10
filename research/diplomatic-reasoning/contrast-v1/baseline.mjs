@@ -1,0 +1,18 @@
+// Reproduce the v2.2 fictional contrast audit and lexical baselines. Node.js 20+.
+import { readFileSync } from "node:fs";
+const labels=["supported","contradicted","insufficient_context"];
+function groupBy(rows,key){const groups=new Map();for(const r of rows){const k=key(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}return groups}
+
+function check(ok,message){if(!ok)throw Error(message)}
+
+function audit(rows){const groups=groupBy(rows,r=>r.contrast_group);const families=groupBy(rows,r=>r.template_family);check(rows.length===1200&&groups.size===400&&families.size===20,"dataset size");check(new Set(rows.map(r=>r.id)).size===rows.length,"duplicate id");for(const g of groups.values()){check(g.length===3&&new Set(g.map(r=>r.label)).size===3&&g.every(r=>labels.includes(r.label)),"group labels");check(new Set(g.map(r=>r.claim)).size===1&&new Set(g.map(r=>r.template_family)).size===1,"group invariants")}for(const r of rows){check(r.eligible_for_training===false&&r.eligible_for_gold===false&&r.partition==="quarantine","quarantine");check(r.evidence===null?r.start===null&&r.end===null:Number.isInteger(r.start)&&Number.isInteger(r.end)&&r.start>=0&&r.end>r.start&&Array.from(r.text).slice(r.start,r.end).join("")===r.evidence,"evidence span");check(r.label==="insufficient_context"?r.evidence===null:r.evidence!==null,"evidence label")}}
+const tokens=s=>s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+const feat=(r,mode)=>{const t=tokens(mode==="claim"?r.claim:mode==="premise"?r.text:r.text+" "+r.claim);return [...new Set([...t,...t.slice(1).map((x,i)=>t[i]+" "+x)])]};
+function fold(train,test,mode){check(train.length>0&&test.length>0,"empty fold");const counts=labels.map(()=>new Map()),ns=labels.map(()=>0);const vocab=new Set();for(const r of train){const j=labels.indexOf(r.label);ns[j]++;for(const t of feat(r,mode)){counts[j].set(t,(counts[j].get(t)||0)+1);vocab.add(t)}}const base=counts.map((m,j)=>Math.log(ns[j]/train.length)+[...vocab].reduce((s,t)=>s+Math.log(1-(1+(m.get(t)||0))/(ns[j]+2)),0));return test.map(r=>{const scores=base.map((b,j)=>b+feat(r,mode).filter(t=>vocab.has(t)).reduce((s,t)=>{const p=(1+(counts[j].get(t)||0))/(ns[j]+2);return s+Math.log(p/(1-p))},0));return {id:r.id,group:r.contrast_group,label:r.label,pred:labels[scores.indexOf(Math.max(...scores))]}})}
+const hash=s=>Array.from(s).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,2166136261);
+function metrics(pred){const gs=groupBy(pred,r=>r.group);return {accuracy:pred.filter(r=>r.label===r.pred).length/pred.length,all_three_correct:[...gs.values()].filter(g=>g.every(r=>r.pred===r.label)).length/gs.size,macro_f1:labels.reduce((s,l)=>{const tp=pred.filter(r=>r.label===l&&r.pred===l).length,fp=pred.filter(r=>r.label!==l&&r.pred===l).length,fn=pred.filter(r=>r.label===l&&r.pred!==l).length;return s+2*tp/(2*tp+fp+fn||1)},0)/3}}
+function evaluate(rows){audit(rows);const families=groupBy(rows,r=>r.template_family);const results={};for(const mode of ["claim","premise","both"]){const group=Array.from({length:5},(_,i)=>fold(rows.filter(r=>hash(r.contrast_group)%5!==i),rows.filter(r=>hash(r.contrast_group)%5===i),mode)).flat();const family=[...families.keys()].flatMap(f=>fold(rows.filter(r=>r.template_family!==f),families.get(f),mode));check(group.length===rows.length&&family.length===rows.length,"incomplete scoring");results[mode]={grouped_five_fold:metrics(group),leave_one_family_out:metrics(family)}}return results}
+const files=process.argv.slice(2);
+check(files.length===4,"usage: node baseline.mjs part-01.jsonl part-02.jsonl part-03.jsonl part-04.jsonl");
+const rows=files.flatMap(f=>readFileSync(f,"utf8").trim().split("\n").map(JSON.parse));
+console.log(JSON.stringify(evaluate(rows),null,2));
