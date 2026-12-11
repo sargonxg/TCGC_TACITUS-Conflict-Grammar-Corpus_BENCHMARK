@@ -1,0 +1,240 @@
+{
+  "observed_date": "2026-12-11",
+  "scope": "Hub repository metadata only; no source-level rights or row counts verified",
+  "records": [
+    {
+      "id": "Giuliocc/civisphere-population",
+      "revision": "91f916fe3a44c603e02368c1339f2ffc7f9f1a27",
+      "url": "https://huggingface.co/datasets/Giuliocc/civisphere-population",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-bias-bench",
+      "revision": "a5b43f0fd2add0cda998268071dc08ebce896660",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-bias-bench",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-conflict-context",
+      "revision": "fd7080f932938aa79e617d9c580d6b81177554ca",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-conflict-context",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-context-bias",
+      "revision": "a96c9dbbcc9d4829de1a3b675d64011d33234206",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-context-bias",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-evidence-benchmark",
+      "revision": "55cd5ae77dfbad2e1a8b9d397df5e934604b2e56",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-evidence-benchmark",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-matched-coverage",
+      "revision": "17bb20610eb835d18572a274c5adcc8abf80ed09",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-matched-coverage",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-methods",
+      "revision": "077bb9bbf02526a528d26f156b138a1fd82f96d4",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-methods",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-pilot",
+      "revision": "b7bfd79ace3c57454f202e5b6d6b85afec0eec77",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-pilot",
+      "repository_license": "cc-by-4.0",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-research-atlas",
+      "revision": "92895b213058548fb38249220412e7d8bad610f2",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-research-atlas",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-study-evidence",
+      "revision": "3583b8bc0f163fc878407b3ae53eaa68cbf0c0a8",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-study-evidence",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/doxa-wording-benchmark",
+      "revision": "ff9d0da1e6b2a32ae965898c6559974a5c45988b",
+      "url": "https://huggingface.co/datasets/Giuliocc/doxa-wording-benchmark",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/tacitus-actors-data",
+      "revision": "d20aa9aaf401aac6babbe5e6dc2497f75f7c33b2",
+      "url": "https://huggingface.co/datasets/Giuliocc/tacitus-actors-data",
+      "repository_license": "other",
+      "source_hints": [
+        "DFKI-SLT/few-nerd"
+      ],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/tacitus-civic-benchmark",
+      "revision": "6badb4a9a481251a7b4952ebbb7b84a3f718aae9",
+      "url": "https://huggingface.co/datasets/Giuliocc/tacitus-civic-benchmark",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/tacitus-events-data",
+      "revision": "cdcdbe90c462dd45c57af57b08d734bcfe9cc5b5",
+      "url": "https://huggingface.co/datasets/Giuliocc/tacitus-events-data",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/tacitus-evidence-data",
+      "revision": "0178591413e5d9cb87978430d68ad45b78bac75d",
+      "url": "https://huggingface.co/datasets/Giuliocc/tacitus-evidence-data",
+      "repository_license": "other",
+      "source_hints": [
+        "tals/vitaminc"
+      ],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/tacitus-evidence-suite",
+      "revision": "18cd30cf3ab0619f9582697ac4520b07bc974922",
+      "url": "https://huggingface.co/datasets/Giuliocc/tacitus-evidence-suite",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/tacitus-experiment-runs",
+      "revision": "f26ea0d5b158877006f0312f8abdbe327acd1611",
+      "url": "https://huggingface.co/datasets/Giuliocc/tacitus-experiment-runs",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/windtunnel-ces-cross-wave",
+      "revision": "613e2ee4129bdba4585fa8bd19c438bd21c457d7",
+      "url": "https://huggingface.co/datasets/Giuliocc/windtunnel-ces-cross-wave",
+      "repository_license": "cc0-1.0",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "Giuliocc/windtunnel-response-data",
+      "revision": "6e9975be6d0172f78c52bf17fccbc356fb00f95e",
+      "url": "https://huggingface.co/datasets/Giuliocc/windtunnel-response-data",
+      "repository_license": "cc0-1.0",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "tacitusme/diplomatic-contrast-diagnostics",
+      "revision": "5f02387a6167de7d0fed80df69071e105d064358",
+      "url": "https://huggingface.co/datasets/tacitusme/diplomatic-contrast-diagnostics",
+      "repository_license": "cc-by-nc-sa-4.0",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "tacitusme/diplomatic-reasoning",
+      "revision": "ddd63261684f124fb2dbadbf3e7abda23ecccc01",
+      "url": "https://huggingface.co/datasets/tacitusme/diplomatic-reasoning",
+      "repository_license": null,
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "tacitusme/security-council-vote-diagnostics",
+      "revision": "ced888beb24f95e7417281f34d731eb11f51acb1",
+      "url": "https://huggingface.co/datasets/tacitusme/security-council-vote-diagnostics",
+      "repository_license": "other",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    },
+    {
+      "id": "tacitusme/ungdc-diplomatic-reasoning",
+      "revision": "4d849d9e560e2f65c4849f889baa0acbde0eea9b",
+      "url": "https://huggingface.co/datasets/tacitusme/ungdc-diplomatic-reasoning",
+      "repository_license": "cc0-1.0",
+      "source_hints": [],
+      "rights_status": "unverified",
+      "training_admitted": false,
+      "redistribution_admitted": false
+    }
+  ]
+}
