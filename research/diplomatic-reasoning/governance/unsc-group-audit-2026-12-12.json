@@ -1,0 +1,13 @@
+{
+  "observed_date": "2026-12-12",
+  "scope": "Existing quarantined UNSC metadata; not official UN verification",
+  "rows": 210,
+  "unique_ids": 210,
+  "groups": 191,
+  "multi_document_groups": 11,
+  "documents_in_multi_groups": 30,
+  "unique_drafts": 210,
+  "all_quarantined": true,
+  "proposed_partition_policy": "Group by meeting and draft identity transitively; chronological cutoffs only after adopted counterparts are acquired; all existing records remain quarantined and excluded from training.",
+  "review_status": "not_independently_verified"
+}
