@@ -5,6 +5,11 @@ on:
 permissions:
   contents: write
 
+# MkDocs pushes to a shared gh-pages ref; do not race another deployment.
+concurrency:
+  group: tcgc-docs-gh-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
